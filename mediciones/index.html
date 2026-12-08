@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ampliación de alcance de voltímetro y amperímetro</title>
+<style>
+:root{--ink:#1d2733;--mut:#5d6b7a;--line:#d5dce3;--bg:#f4f6f8;--card:#fff;--az:#1259b8;--na:#c2500a;--naf:#fff1e6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,"Noto Sans","Segoe UI",sans-serif}
+main{max-width:1320px;margin:auto;padding:14px 20px 24px}
+h1{font-size:22px;margin:0}h2{font-size:20px;margin:0 0 4px}
+.top{display:flex;gap:12px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid #aab5c0;border-radius:6px;padding:6px 13px;cursor:pointer}
+button:hover{border-color:var(--az)}button:focus-visible,input:focus-visible{outline:3px solid #8db8f0;outline-offset:2px}
+button[aria-pressed=true],.play{background:var(--az);border-color:var(--az);color:#fff}
+button:disabled{opacity:.4;cursor:default}
+.tabs,.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.enun{color:var(--mut);margin:0 0 10px;max-width:115ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
+svg{display:block;width:100%;height:auto}
+svg text{font-size:15px;fill:var(--ink)}
+.w{fill:none;stroke:var(--ink);stroke-width:2}
+.c{fill:#fff;stroke:var(--ink);stroke-width:2;transition:.3s}
+.on .c{stroke:var(--na);stroke-width:3.5;fill:var(--naf)}
+.arr{stroke:var(--mut);stroke-width:1.5;fill:none}.on .arr{stroke:var(--na);stroke-width:3}
+svg text.q{fill:var(--mut)}svg text.ok{fill:var(--az);font-weight:600}svg .on text,svg text.on{fill:var(--na);font-weight:700}
+.dot{fill:#e0a100}.dot.v{fill:var(--na)}
+.med{display:grid;grid-template-columns:1.5fr 1fr;gap:10px;align-items:center;margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+.med p{margin:0 0 6px;display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
+.med .amp{color:var(--az)}input[type=range]{width:100%;accent-color:var(--az)}
+svg .g text{font-size:12px}svg .g text.e{fill:var(--az);font-weight:600}
+.needle{stroke:var(--na);stroke-width:3;stroke-linecap:round}
+ol{list-style:none;margin:10px 0 0;padding:0}
+li{border-top:1px solid var(--line);padding:7px 8px}
+li.hide{display:none}li.act{background:var(--naf);border-radius:6px;animation:in .45s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.t{font-weight:600}.act .t{color:var(--na)}
+.f{font-size:17px;margin-top:2px;line-height:1.5}
+.fr{display:inline-flex;vertical-align:middle;margin:2px 3px;flex-direction:column;text-align:center;line-height:1.25;font-size:15px}.fr>span:first-child{border-bottom:1.5px solid;padding:0 4px}
+.r{white-space:nowrap;color:var(--az);font-weight:700}
+.d{display:none;color:var(--mut);font-size:14px;margin-top:4px}.act .d,.print .d{display:block}
+sub{font-size:.72em;line-height:0}
+.print .ctl,.print input{display:none}.print .grid{grid-template-columns:600px 1fr}
+.print ol{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin:0}.print{margin-bottom:26px}
+@media(min-width:851px){section:not(.print) .grid>.card:first-child{position:sticky;top:8px}section:not(.print) .ctl{position:sticky;top:0;background:var(--card);padding:8px 0;z-index:1}}
+li{scroll-margin:60px 0 12px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}}
+@media(max-width:850px){
+main{padding:10px 12px 84px;max-width:560px}h1{font-size:17px}.top{margin-bottom:6px;gap:8px}
+.tabs{width:100%;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}.tabs button{min-height:44px;padding:4px 6px;font-size:14px;line-height:1.2}
+h2{font-size:18px}section:not(.print) h2{display:none}.enun{font-size:15px;margin:6px 0}
+.grid,.print .grid{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+section:not(.print) .grid>.card{display:contents}
+section:not(.print) svg{background:#fff;border-radius:8px}
+section:not(.print) ol{order:2;margin:0}section:not(.print) li:not(.act){display:none}li.act{padding:10px 12px}
+.d{font-size:15px}.dat,.med{order:3}input[type=range]{height:32px}
+section:not(.print) .ctl{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fff;border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:4px 8px}
+.ctl button{min-height:44px;padding:4px}.ctl .cnt{grid-column:1/-1;grid-row:1;text-align:center;font-size:13px;line-height:1.1;color:var(--mut)}
+.print ol{display:block}.print{margin:0}
+.med{display:block;border:0;margin:0;padding:0}.med>div{display:grid;grid-template-columns:repeat(3,1fr);gap:0 8px;margin-top:8px}.med p{display:block;text-align:center;margin:0}.med p b{display:block}.med input{grid-column:1/-1}
+section:not(.print) .med{order:1}section.esc .cir,section:not(.esc):not(.print) .med{display:none}
+}
+</style></head><body><main id="m"></main>
+<script>
+const CEL=matchMedia('(max-width:850px)'),SOLO=/^#cel(\d)$/.exec(location.hash);
+const PNG=location.hash==='#png'||!!SOLO, quieto=PNG||matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`, R=x=>`<span class="r">${x}</span>`;
+const S=(a,b)=>`${a}<sub>${b}</sub>`;
+const sv=t=>t.replace(/_(\w+)/g,(m,b)=>`<tspan dy="4" font-size="11">${b}</tspan><tspan dy="-4">​</tspan>`);
+const num=(x,d=2)=>x.toLocaleString('es-AR',{maximumFractionDigits:d});
+const Iv=S('I','V'),Uv=S('U','V'),Rv=S('R','V'),Us=S('U','S'),Rs=S('R','S'),Cv=S('C','V'),Cvs=S('C','VRS'),Uab=S('U','ab'),R1=S('R','1'),R2=S('R','2'),IA=S('I','A'),RA=S('R','A'),Ish=S('I','SH'),Rsh=S('R','SH'),CA=S('C','A'),Cash=S('C','ASH'),Ls=S('L','RS'),Lv=S('L','V'),Lsh=S('L','SH');
+const bat=(x,y)=>`<rect x="${x-6}" y="${y-7}" width="12" height="14" fill="#fff"/><path class="w" d="M${x-20} ${y-7}h40"/><path class="w" style="stroke-width:5" d="M${x-10} ${y+7}h20"/><text x="${x-30}" y="${y-14}">+</text>`;
+const res=(k,x,y,h)=>`<g data-k="${k}"><rect class="c" ${h?`x="${x-30}" y="${y-12}" width="60" height="24"`:`x="${x-12}" y="${y-30}" width="24" height="60"`}/></g>`;
+const ins=(k,x,y,l)=>`<g data-k="${k}"><circle class="c" cx="${x}" cy="${y}" r="23"/><text x="${x}" y="${y+6}" text-anchor="middle" style="font-size:18px;font-weight:700">${l}</text></g>`;
+const cota=(k,x,a,b)=>`<g data-k="${k}"><path class="arr" d="M${x} ${a}V${b}M${x-5} ${a+8}L${x} ${a}L${x+5} ${a+8}M${x-5} ${b-8}L${x} ${b}L${x+5} ${b-8}"/></g>`;
+const nodo=(x,y)=>`<circle cx="${x}" cy="${y}" r="4.5" fill="#1d2733"/>`;
+const EJ=[
+{tab:'1. Voltímetro a 1000 V',tit:'Voltímetro de 100 V para medir 1000 V',
+ en:'Voltímetro de 100 V de alcance, 2,5 kΩ de resistencia interna y 50 divisiones. La tensión máxima del circuito es 1000 V. Se busca la resistencia adicional, las constantes de escala y las lecturas con 30 divisiones, con y sin resistencia adicional.',
+ svg:`<path class="w" d="M90 40H330V270H90Z"/>${bat(90,155)}${ins('v',330,105,'V')}${res('rs',330,205)}${cota('uv',385,70,140)}${cota('us',385,165,245)}`,
+ lab:[['u',122,160,'U = 1000 V'],['iv',210,28,'I_V = ?','I_V = 0,04 A',1,'middle'],['uv',397,110,'U_V = 100 V'],['us',397,210,'U_S = ?','U_S = 900 V',2],['rs',308,210,'R_S = ?','R_S = 22,5 kΩ',3,'end'],['v',298,110,'R_V = 2,5 kΩ',0,0,'end']],
+ flow:[{d:'M90 155V40H330V270H90V155',n:16,v:60,r:4}],
+ N:50,C:2,K:20,u:'V',maj:10,nom:['Sin R<sub>S</sub>','Con R<sub>S</sub>'],
+ st:[
+ {t:'Corriente máxima del voltímetro',f:`${Iv} = ${fr(Uv,Rv)} = ${fr('100 V','2500 Ω')} = ${R('0,04 A')}`,d:`Es la corriente que lleva la aguja al fondo de escala. ${Iv} corriente del voltímetro [A], ${Uv} alcance [V], ${Rv} resistencia interna [Ω].`,h:['iv','v'],g:50},
+ {t:'Tensión que debe absorber la resistencia adicional',f:`${Us} = U − ${Uv} = 1000 V − 100 V = ${R('900 V')}`,d:`El voltímetro solo soporta 100 V y el resto cae en ${Rs}. ${Us} tensión en la resistencia adicional [V], U tensión a medir [V].`,h:['us','uv','u'],g:50},
+ {t:'Resistencia adicional',f:`${Rs} = ${fr(Us,Iv)} = ${fr('900 V','0,04 A')} = 22 500 Ω = ${R('22,5 kΩ')}`,d:`Al estar en serie, por ${Rs} pasa la misma corriente ${Iv}. ${Rs} resistencia adicional [Ω].`,h:['rs','iv'],g:50},
+ {t:'Constante de escala sin resistencia adicional',f:`${Cv} = ${fr(Uv,'N')} = ${fr('100 V','50 div')} = ${R('2 V/div')}`,d:`${Cv} constante de escala original [V/div], N número de divisiones de la escala [div].`,h:['v'],g:50},
+ {t:'Constante de escala con resistencia adicional',f:`n = ${fr('U',Uv)} = ${fr('1000 V','100 V')} = 10 &nbsp;→&nbsp; ${Cvs} = ${Cv} · n = 2 · 10 = ${R('20 V/div')}`,d:`n veces que se amplía el alcance [sin unidad], ${Cvs} constante de escala ampliada [V/div].`,h:['v','rs'],g:50},
+ {t:'Lecturas con 30 divisiones',f:`${Lv} = 2 · 30 = ${R('60 V')} &nbsp;&nbsp; ${Ls} = 20 · 30 = ${R('600 V')}`,d:`Lectura = constante [V/div] × divisiones que marca la aguja [div]. ${Lv} lectura sin ${Rs} [V], ${Ls} lectura con ${Rs} [V].`,h:['v'],g:30}]},
+{tab:'2. Voltímetro en un circuito',tit:'Voltímetro sobre la resistencia de 10 Ω',
+ en:'Fuente de 1000 V con 5 Ω y 10 Ω en serie. Se mide la tensión en la de 10 Ω con un voltímetro de 100 V, 2,5 kΩ y 50 divisiones. Se busca la resistencia adicional, las constantes, la lectura con 35 divisiones y las divisiones que corresponden a 250 V.',
+ svg:`<path class="w" d="M60 55H440V270H60Z M300 55V270"/>${bat(60,160)}${res('r1',215,55,1)}${res('r2',300,162)}${ins('v',440,112,'V')}${res('rs',440,210)}${nodo(300,55)}${nodo(300,270)}<text x="296" y="43">a</text><text x="296" y="291">b</text>${cota('uv',485,78,146)}${cota('us',485,170,250)}`,
+ lab:[['u',90,165,'U = 1000 V'],['i',105,40,'I = ?','I = 66,67 A',1,'middle'],['r1',215,34,'R_1 = 5 Ω',0,0,'middle'],['r2',282,167,'R_2 = 10 Ω',0,0,'end'],['uab',322,78,'U_ab = ?','U_ab = 666,7 V',2],['iv',400,40,'I_V = ?','I_V = 0,04 A',3,'middle'],['uv',495,117,'U_V = 100 V'],['us',495,215,'U_S = ?','U_S = 566,7 V',4],['rs',422,215,'R_S = ?','R_S = 14,17 kΩ',5,'end']],
+ flow:[{d:'M60 160V55H300V270H60V160',n:24,v:90,r:4.5},{d:'M300 55H440V270H300',n:4,v:25,r:3,c:'v'}],
+ N:50,C:2,K:1000*10/15/50,u:'V',maj:10,nom:['Sin R<sub>S</sub>','Con R<sub>S</sub>'],
+ st:[
+ {t:'Corriente del circuito',f:`I = ${fr('U',`${R1} + ${R2}`)} = ${fr('1000 V','5 Ω + 10 Ω')} = ${R('66,67 A')}`,d:`I corriente principal [A], U tensión de la fuente [V], ${R1} y ${R2} resistencias en serie [Ω]. Se desprecia la corriente del voltímetro, que es muchísimo menor.`,h:['i','r1','r2'],g:50},
+ {t:'Tensión a medir, entre a y b',f:`${Uab} = I · ${R2} = 66,67 A · 10 Ω = ${R('666,7 V')}`,d:`${Uab} tensión en la resistencia de 10 Ω [V]. Supera los 100 V del voltímetro, por lo que hace falta ${Rs}.`,h:['uab','r2'],g:50},
+ {t:'Corriente máxima del voltímetro',f:`${Iv} = ${fr(Uv,Rv)} = ${fr('100 V','2500 Ω')} = ${R('0,04 A')}`,d:`${Iv} corriente del voltímetro a fondo de escala [A], ${Uv} alcance [V], ${Rv} resistencia interna [Ω].`,h:['iv','v'],g:50},
+ {t:'Tensión en la resistencia adicional',f:`${Us} = ${Uab} − ${Uv} = 666,7 V − 100 V = ${R('566,7 V')}`,d:`${Us} tensión sobrante que cae en ${Rs} [V].`,h:['us','uv'],g:50},
+ {t:'Resistencia adicional',f:`${Rs} = ${fr(Us,Iv)} = ${fr('566,7 V','0,04 A')} ≈ ${R('14,17 kΩ')}`,d:`${Rs} resistencia adicional en serie con el voltímetro [Ω].`,h:['rs','iv'],g:50},
+ {t:'Constante sin resistencia adicional',f:`${Cv} = ${fr(Uv,'N')} = ${fr('100 V','50 div')} = ${R('2 V/div')}`,d:`${Cv} constante de escala original [V/div], N divisiones de la escala [div].`,h:['v'],g:50},
+ {t:'Constante con resistencia adicional',f:`${Cvs} = ${fr(Uab,'N')} = ${fr('666,7 V','50 div')} = ${R('13,33 V/div')}`,d:`${Cvs} constante de escala ampliada [V/div]. El nuevo fondo de escala es ${Uab}.`,h:['v','rs'],g:50},
+ {t:'Lectura con 35 divisiones',f:`${Ls} = ${Cvs} · div = 13,33 · 35 = ${R('466,7 V')}`,d:`${Ls} lectura con ${Rs} [V], div divisiones que marca la aguja [div].`,h:['v'],g:35},
+ {t:'Divisiones que marca la aguja con 250 V',f:`div = ${fr(Ls,Cvs)} = ${fr('250 V','13,33 V/div')} = ${R('18,75 div')}`,d:`Es la misma fórmula de la lectura, despejando div [div].`,h:['v'],g:18.75}]},
+{tab:'3. Amperímetro con shunt',tit:'Amperímetro de 450 mA para una carga de 450 W',
+ en:'Amperímetro de 450 mA de alcance, 1,15 Ω de resistencia interna y 30 divisiones. Debe medir la corriente de una carga de 450 W alimentada con 150 V. Se busca la resistencia shunt, que va en paralelo, y las constantes de escala.',
+ svg:`<path class="w" d="M60 70H480V270H60Z M190 70V150H350V70"/>${bat(60,170)}${ins('a',270,70,'A')}${res('rsh',270,150,1)}${res('p',480,170)}${nodo(190,70)}${nodo(350,70)}`,
+ lab:[['u',90,175,'U = 150 V'],['p',460,175,'P = 450 W',0,0,'end'],['i',120,55,'I = ?','I = 3 A',1,'middle'],['ia',270,34,'I_A = 0,45 A',0,0,'middle'],['a',300,100,'1,15 Ω'],['ish',270,203,'I_SH = ?','I_SH = 2,55 A',2,'middle'],['rsh',270,182,'R_SH = ?','R_SH = 0,203 Ω',3,'middle']],
+ flow:[{shunt:1,d:'M60 170V70H480V270H60V170',alt:'M190 70V150H350V70',a:230,b:390,n:40,v:70,r:4}],
+ N:30,C:.015,K:.1,u:'A',maj:5,nom:['Sin R<sub>SH</sub>','Con R<sub>SH</sub>'],
+ st:[
+ {t:'Corriente que toma la carga',f:`I = ${fr('P','U')} = ${fr('450 W','150 V')} = ${R('3 A')}`,d:`I corriente total [A], P potencia de la carga [W], U tensión de la fuente [V]. Se desprecia la pequeña caída en el amperímetro.`,h:['i','p','u'],g:30},
+ {t:'Corriente que debe desviarse por el shunt',f:`${Ish} = I − ${IA} = 3 A − 0,45 A = ${R('2,55 A')}`,d:`El amperímetro solo soporta 0,45 A y el resto se desvía. ${Ish} corriente del shunt [A], ${IA} alcance del amperímetro [A].`,h:['ish','ia'],g:30},
+ {t:'Resistencia shunt',f:`${IA} · ${RA} = ${Ish} · ${Rsh} &nbsp;→&nbsp; ${Rsh} = ${fr(`${IA} · ${RA}`,Ish)} = ${fr('0,45 A · 1,15 Ω','2,55 A')} = ${R('0,203 Ω')}`,d:`Al estar en paralelo, ambas ramas tienen la misma tensión. ${RA} resistencia interna [Ω], ${Rsh} resistencia shunt [Ω].`,h:['rsh','a'],g:30},
+ {t:'Constante de escala sin shunt',f:`${CA} = ${fr(IA,'N')} = ${fr('0,45 A','30 div')} = ${R('0,015 A/div')}`,d:`${CA} constante de escala original [A/div], N divisiones de la escala [div].`,h:['a'],g:30},
+ {t:'Constante de escala con shunt',f:`n = ${fr('I',IA)} = ${fr('3 A','0,45 A')} = 6,67 &nbsp;→&nbsp; ${Cash} = ${CA} · n = ${R('0,1 A/div')}`,d:`n veces que se amplía el alcance [sin unidad], ${Cash} constante de escala ampliada [A/div].`,h:['a','rsh'],g:30},
+ {t:'Lectura',f:`${Lsh} = ${Cash} · div = 0,1 · 30 = ${R('3 A')}`,d:`${Lsh} lectura con shunt [A], div divisiones que marca la aguja [div]. El enunciado no fija las divisiones, por lo que se verifica a fondo de escala.`,h:['a'],g:30}]}];
+
+const MOB=[
+{vb:'0 8 400 278',svg:`<path class="w" d="M50 40H250V270H50Z"/>${bat(50,155)}${ins('v',250,105,'V')}${res('rs',250,205)}${cota('uv',290,70,140)}${cota('us',290,165,245)}`,
+ lab:[['u',80,160,'U = 1000 V'],['iv',150,28,'I_V = ?','I_V = 0,04 A',1,'middle'],['uv',300,110,'U_V = 100 V'],['us',300,210,'U_S = ?','U_S = 900 V',2],['rs',230,210,'R_S = ?','R_S = 22,5 kΩ',3,'end'],['v',220,110,'R_V = 2,5 kΩ',0,0,'end']],
+ flow:[{d:'M50 155V40H250V270H50V155',n:14,v:60,r:4}]},
+{vb:'0 20 410 280',svg:`<path class="w" d="M40 65H300V270H40Z M180 65V270"/>${bat(40,180)}${res('r1',125,65,1)}${res('r2',180,160)}${ins('v',300,117,'V')}${res('rs',300,213)}${nodo(180,65)}${nodo(180,270)}<text x="176" y="54">a</text><text x="176" y="291">b</text>${cota('uv',338,84,150)}${cota('us',338,174,252)}`,
+ lab:[['u',66,215,'U = 1000 V'],['i',50,44,'I = ?','I = 66,67 A',1,'middle'],['r1',133,44,'R_1 = 5 Ω',0,0,'middle'],['r2',163,165,'R_2 = 10 Ω',0,0,'end'],['uab',190,88,'U_ab = ?','U_ab =|666,7 V',2],['iv',262,48,'I_V = ?','I_V = 0,04 A',3,'middle'],['uv',346,112,'U_V =|100 V'],['us',346,208,'U_S = ?','U_S =|566,7 V',4],['rs',282,208,'R_S = ?','R_S =|14,17 kΩ',5,'end']],
+ flow:[{d:'M40 180V65H180V270H40V180',n:18,v:90,r:4.5},{d:'M180 65H300V270H180',n:4,v:25,r:3,c:'v'}]},
+{vb:'0 12 400 272',svg:`<path class="w" d="M40 70H350V270H40Z M120 70V150H260V70"/>${bat(40,180)}${ins('a',190,70,'A')}${res('rsh',190,150,1)}${res('p',350,195)}${nodo(120,70)}${nodo(260,70)}`,
+ lab:[['u',60,235,'U = 150 V'],['p',330,235,'P = 450 W',0,0,'end'],['i',75,55,'I = ?','I = 3 A',1,'middle'],['ia',190,34,'I_A = 0,45 A',0,0,'middle'],['a',190,113,'R_A = 1,15 Ω',0,0,'middle'],['ish',190,205,'I_SH = ?','I_SH = 2,55 A',2,'middle'],['rsh',190,183,'R_SH = ?','R_SH = 0,203 Ω',3,'middle']],
+ flow:[{shunt:1,d:'M40 180V70H350V270H40V180',alt:'M120 70V150H260V70',a:190,b:330,n:40,v:60,r:4}]}];
+const EJB=EJ.slice(),adaptar=()=>EJB.forEach((e,i)=>EJ[i]=CEL.matches?{...e,...MOB[i]}:e);adaptar();
+let ej=0,paso=1,timer=null,raf=0;
+const m=document.getElementById('m');
+function dial(e){const A=d=>(-70+140*d/e.N)*Math.PI/180,P=(d,r)=>[230+r*Math.sin(A(d)),195-r*Math.cos(A(d))];let o='';
+ for(let d=0;d<=e.N;d++){const M=d%e.maj===0,[a,b]=P(d,M?132:139),[c,f]=P(d,148);o+=`<path d="M${a} ${b}L${c} ${f}" stroke="#1d2733" stroke-width="${M?2:1}"/>`;
+  if(M){const[x,y]=P(d,166),[p,q]=P(d,116);o+=`<text class="e" x="${x}" y="${y+4}" text-anchor="middle">${num(d*e.K,1)}</text><text x="${p}" y="${q+4}" text-anchor="middle">${num(d*e.C,3)}</text>`}}
+ return `<svg viewBox="40 10 380 198" role="img" aria-label="Escala del instrumento"><g class="g">${o}<path class="needle" d="M230 195V94M230 66V48"/><circle cx="230" cy="195" r="7" fill="#1d2733"/></g></svg>`}
+function html(e){return `<h2>${e.tit}</h2>${CEL.matches&&!PNG?`<details class="enun"><summary>Ver enunciado</summary>${e.en}</details>`:`<p class="enun">${e.en}</p>`}<div class="grid"><div class="card"><svg class="cir" viewBox="${e.vb||'0 0 600 300'}" role="img" aria-label="Circuito">${e.svg}${e.lab.map(l=>`<text data-l x="${l[1]}" y="${l[2]}" text-anchor="${l[6]||'start'}"></text>`).join('')}<g class="dots"></g></svg>
+ <div class="med">${dial(e)}<div><p><span>Aguja</span><b class="vd"></b></p><p><span>${e.nom[0]}</span><b class="v0"></b></p><p class="amp"><span>${e.nom[1]}</span><b class="v1"></b></p><input type="range" min="0" max="${e.N}" step="0.25" aria-label="Divisiones que marca la aguja"></div></div></div>
+ <div class="card"><div class="ctl"><button class="prev">Anterior</button><button class="play">Reproducir</button><button class="next">Siguiente</button><span class="cnt"></span></div><ol>${e.st.map((s,i)=>`<li><div class="t">${i+1}. ${s.t}</div><div class="f">${s.f}</div><div class="d">${s.d}</div></li>`).join('')}</ol></div></div>`}
+function aguja(el,e,d){el.querySelector('.needle').setAttribute('transform',`rotate(${-70+140*d/e.N} 230 195)`);el.querySelector('.vd').textContent=num(d)+' div';el.querySelector('.v0').textContent=num(d*e.C,3)+' '+e.u;el.querySelector('.v1').textContent=num(d*e.K,e.u==='A'?3:1)+' '+e.u;el.querySelector('input').value=d;el._d=d}
+let ag=0;
+function mover(el,e,h){cancelAnimationFrame(ag);if(quieto)return aguja(el,e,h);const a=el._d??0,t0=performance.now();(function f(t){const p=Math.max(0,Math.min(1,(t-t0)/900)),k=1-(1-p)**3;aguja(el,e,p<1?a+(h-a)*k:h);if(p<1)ag=requestAnimationFrame(f)})(t0)}
+function pintar(el,e,p,todo){const s=e.st[p-1],h=todo?[]:s.h;
+ el.querySelectorAll('li').forEach((li,i)=>{li.classList.toggle('hide',i>=p);li.classList.toggle('act',!todo&&i===p-1)});
+ el.querySelectorAll('[data-k]').forEach(g=>g.classList.toggle('on',h.includes(g.dataset.k)));
+ el.querySelectorAll('[data-l]').forEach((t,i)=>{const l=e.lab[i],ok=l[5]&&p>=l[5];t.innerHTML=(ok?l[4]:l[3]).split('|').map((z,k)=>k?`<tspan x="${l[1]}" dy="19">${z}</tspan>`:sv(z)).join('');t.setAttribute('class',(h.includes(l[0])?'on ':'')+(l[5]?(ok?'ok':'q'):''))});
+ el.classList.toggle('esc',!todo&&/Constante|Lectura|Divisiones/.test(s.t));mover(el,e,s.g);
+ el.querySelector('.cnt').textContent=`Paso ${p} de ${e.st.length}`;el.querySelector('.prev').disabled=p===1;el.querySelector('.next').disabled=p===e.st.length;
+ el.querySelector('.play').textContent=timer?'Pausar':p===e.st.length?'Repetir':'Reproducir'}
+function flujo(el,e){const g=el.querySelector('.dots'),NS='http://www.w3.org/2000/svg',L=[];
+ const path=d=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d);return p};
+ e.flow.forEach(f=>{const p=path(f.d),len=p.getTotalLength(),q=f.alt&&path(f.alt),ql=q&&q.getTotalLength();for(let i=0;i<f.n;i++){const c=document.createElementNS(NS,'circle');c.setAttribute('r',f.r);const porA=f.shunt&&[3,10,17].includes(i%20);c.setAttribute('class','dot '+(f.c||(porA?'v':'')));g.append(c);L.push({c,f,p,len,q,ql,i,porA})}});
+ const pos=t=>L.forEach(o=>{const s=(o.i/o.f.n*o.len+t*o.f.v)%o.len;const pt=o.q&&!o.porA&&s>o.f.a&&s<o.f.b?o.q.getPointAtLength((s-o.f.a)/(o.f.b-o.f.a)*o.ql):o.p.getPointAtLength(s);o.c.setAttribute('cx',pt.x);o.c.setAttribute('cy',pt.y)});
+ g.parentNode.querySelectorAll('[data-k] circle').forEach(c=>g.parentNode.append(c.parentNode));pos(0);if(!quieto){cancelAnimationFrame(raf);(function f(t){pos(t/1000);raf=requestAnimationFrame(f)})(performance.now())}}
+const cab='<h1>Ampliación de alcance de voltímetro y amperímetro</h1>';
+if(PNG){m.style.maxWidth='1700px';m.innerHTML=`<div class="top">${cab}</div>`;EJ.filter((e,i)=>!SOLO||i===+SOLO[1]).forEach(e=>{const s=document.createElement('section');s.className='print';s.innerHTML=html(e);m.append(s);flujo(s,e);pintar(s,e,e.st.length,true)})}
+else{
+ m.innerHTML=`<div class="top">${cab}<div class="tabs">${EJ.map((e,i)=>`<button data-i="${i}">${e.tab}</button>`).join('')}</div></div><section></section>`;
+ const el=m.querySelector('section');
+ const parar=()=>{clearInterval(timer);timer=null};
+ const ir=p=>{paso=Math.max(1,Math.min(EJ[ej].st.length,p));if(paso===EJ[ej].st.length)parar();pintar(el,EJ[ej],paso);if(paso>1&&!CEL.matches)el.querySelector('li.act').scrollIntoView({block:'nearest',behavior:quieto?'auto':'smooth'})};
+ const abrir=(i,p=1)=>{parar();cancelAnimationFrame(ag);ej=i;paso=1;el._d=0;el.innerHTML=html(EJ[i]);m.querySelectorAll('.tabs button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));flujo(el,EJ[i]);
+  el.querySelector('.prev').onclick=()=>{parar();ir(paso-1)};el.querySelector('.next').onclick=()=>{parar();ir(paso+1)};
+  el.querySelector('.play').onclick=()=>{if(timer){parar();return ir(paso)}if(paso===EJ[ej].st.length)paso=1;timer=setInterval(()=>ir(paso+1),5000);pintar(el,EJ[ej],paso)};
+  el.querySelector('input').oninput=ev=>{parar();cancelAnimationFrame(ag);aguja(el,EJ[ej],+ev.target.value);el.querySelector('.play').textContent=paso===EJ[ej].st.length?'Repetir':'Reproducir'};ir(p)};
+ CEL.addEventListener('change',()=>{adaptar();abrir(ej,paso)});
+ m.querySelector('.tabs').onclick=ev=>{if(ev.target.dataset.i)abrir(+ev.target.dataset.i)};
+ addEventListener('keydown',ev=>{if(ev.target.type==='range')return;if(ev.key==='ArrowRight'){parar();ir(paso+1)}if(ev.key==='ArrowLeft'){parar();ir(paso-1)}});
+ abrir(0)}
+</script></body></html>
