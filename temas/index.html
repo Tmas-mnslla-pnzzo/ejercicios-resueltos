@@ -36,7 +36,7 @@ main.enej h1,main.enej h2{display:none}main.enej .grid{display:flex;flex-directi
 .print{margin-bottom:0}main.pr{padding-bottom:12px}}
 i{font-style:normal}
 </style></head><body><style>.volver{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 12px 0;font-size:14px;color:#5d6b7a}.volver a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px 0 4px;color:#1259b8;font-weight:600;font-size:16px;text-decoration:none}.volver a:hover{text-decoration:underline}.volver a:focus-visible{outline:3px solid #8db8f0;border-radius:6px}</style>
-<div class="volver"><a href="../"><svg viewBox="0 0 24 24" style="width:24px;height:24px;margin:0;flex:none;background:none" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Volver</a><span>Estudio Benjamín 5to año</span></div>
+<div class="volver"><a href="../laboratorio/"><svg viewBox="0 0 24 24" style="width:24px;height:24px;margin:0;flex:none;background:none" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Volver</a><span>Estudio Benjamín 5to año</span></div>
 <main id="m"></main>
 <script>
 const SOLO=/^#cel(\d)$/.exec(location.hash),CEL=matchMedia('(max-width:850px)'),quieto=!!SOLO||matchMedia('(prefers-reduced-motion: reduce)').matches,m=document.getElementById('m');
@@ -204,5 +204,5 @@ else{
  rng.oninput=()=>{if(timer){parar();botones()}X=+rng.value;dib()};
  CEL.addEventListener('change',()=>{const p=paso;limpiar();abrir(tm,modo);if(modo==='ej')ir(p)});
  addEventListener('keydown',ev=>{if(modo!=='ej'||ev.target===rng)return;if(ev.key==='ArrowRight'){parar();ir(paso+1)}if(ev.key==='ArrowLeft'){parar();ir(paso-1)}});
- abrir(0,'teo');if(!quieto){t0=performance.now();(function f(){pos(L,(performance.now()-t0)/1000);raf=requestAnimationFrame(f)})()}}
+ const deHash=()=>{const h=/^#tema([1-5])$/.exec(location.hash);return h?h[1]-1:0};addEventListener('hashchange',()=>{limpiar();abrir(deHash(),'teo')});abrir(deHash(),'teo');if(!quieto){t0=performance.now();(function f(){pos(L,(performance.now()-t0)/1000);raf=requestAnimationFrame(f)})()}}
 </script></body></html>
