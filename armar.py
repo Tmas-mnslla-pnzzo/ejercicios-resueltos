@@ -28,3 +28,10 @@ open(os.path.join(aca, 'laboratorio', 'index.html'), 'w', encoding='utf-8').writ
 <a href="../mediciones/"><b>6. Ampliación de alcance</b><span>Voltímetro con resistencia en serie y amperímetro con shunt</span></a>
 </main></body></html>
 ''')
+import re, time
+v = time.strftime('%Y%m%d%H%M%S')
+for d in ['', 'laboratorio', 'temas', 'mediciones', 'estatica']:
+    f = os.path.join(aca, d, 'index.html')
+    s = open(f, encoding='utf-8').read()
+    s = re.sub(r'href="((?:\.\./)?(?:[a-z]+/)?)(?:\?v=\d+)?(#tema\d)?"', lambda m: 'href="' + m[1] + '?v=' + v + (m[2] or '') + '"', s)
+    open(f, 'w', encoding='utf-8').write(s)
