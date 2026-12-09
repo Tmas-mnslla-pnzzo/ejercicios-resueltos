@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estática, temas del 1er trimestre | Estudiación Benjamín 5to año 2026</title>
+<style>
+:root{--ink:#1d2733;--mut:#5d6b7a;--line:#d5dce3;--bg:#f4f6f8;--az:#1259b8;--na:#c2500a;--naf:#fff1e6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,"Noto Sans","Segoe UI",sans-serif}
+main{max-width:1240px;margin:auto;padding:14px 20px 24px}h1{font-size:22px;margin:0 0 10px}h2{font-size:19px;margin:0 0 6px}h3{font-size:17px;margin:16px 0 4px}
+button{font:inherit;color:var(--ink);background:#fff;border:1px solid #aab5c0;border-radius:6px;padding:6px 13px;min-height:40px;cursor:pointer}
+button:hover{border-color:var(--az)}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #8db8f0;outline-offset:2px}
+button[aria-pressed=true],.play{background:var(--az);border-color:var(--az);color:#fff}button:disabled{opacity:.4;cursor:default}
+.tabs,.modo,.esc{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.esc{margin:0 0 6px}.esc button{font-size:14px;padding:4px 10px;min-height:36px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}.izq{position:sticky;top:8px}
+svg{display:block;width:100%;max-width:520px;height:auto;margin:auto}svg text{font-size:15px;fill:var(--ink)}
+.w{fill:none;stroke:var(--ink);stroke-width:2}.c{fill:#fff;stroke:var(--ink);stroke-width:2}.on .c{stroke:var(--na);stroke-width:3.5;fill:var(--naf)}
+svg text.q{fill:var(--mut)}svg text.ok{fill:var(--az);font-weight:600}svg text.on,svg .on text{fill:var(--na);font-weight:700}
+.dot{fill:#e0a100}.dot.v{fill:var(--na)}
+.pan{border-top:1px solid var(--line);margin-top:8px;padding-top:8px;font-variant-numeric:tabular-nums}.pan label{display:block}.pan input{width:100%;height:30px;accent-color:var(--az)}
+.out{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:14px}.out b{display:block;font-size:17px;color:var(--az)}
+.teo p{margin:0 0 10px;max-width:70ch}.enun{color:var(--mut);margin:0 0 10px;max-width:75ch}
+.ctl{display:flex;gap:8px;align-items:center;position:sticky;top:0;background:#fff;padding:6px 0;z-index:1}
+ol{list-style:none;margin:4px 0 0;padding:0}li{border-top:1px solid var(--line);padding:8px;scroll-margin:64px 0 12px}
+li.act{background:var(--naf);border-radius:6px;animation:in .4s ease-out}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.t{font-weight:600}.act .t{color:var(--na)}.f{font-size:17px;line-height:1.55;margin-top:2px}.d{display:none;color:var(--mut);font-size:15px;margin-top:3px}.act .d,.print .d{display:block}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;font-size:15px;margin:2px 3px}.fr>span:first-child{border-bottom:1.5px solid;padding:0 4px}
+.r{white-space:nowrap;color:var(--az);font-weight:700}sub{font-size:.72em;line-height:0}
+.print .card{margin-bottom:10px}.print .izq{position:static}.print h3{margin:4px 0}
+@media(prefers-reduced-motion:reduce){li.act{animation:none}}
+@media(max-width:850px){main{max-width:560px;padding:10px 12px 90px}h1{font-size:17px;margin-bottom:8px}
+.tabs{flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:3px;scrollbar-width:none}.tabs button{flex:none;font-size:14px;padding:4px 10px;min-height:42px}
+.modo{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}.modo button{min-height:42px}
+.grid{display:block}.izq{position:static;padding:8px;margin-bottom:10px}.esc{flex-wrap:nowrap}.esc button{flex:1;font-size:13px;padding:2px 4px}
+.ej{border:0;background:none;padding:0}.ej li:not(.act){display:none}.ej li.act{padding:10px 12px}
+.ctl{position:fixed;left:0;right:0;top:auto;bottom:0;border-top:1px solid var(--line);padding:6px 12px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:3px 8px}.ctl button{min-height:44px;padding:4px}.cnt{grid-column:1/-1;grid-row:1;text-align:center;font-size:13px;line-height:1.1;color:var(--mut)}
+main.enej h1,main.enej h2{display:none}main.enej .grid{display:flex;flex-direction:column;align-items:stretch;gap:8px}main.enej .izq{display:contents}main.enej .grid>details{order:0;margin:0;font-size:15px}main.enej .esc{order:1;margin:0}main.enej .esc:empty{display:none}main.enej svg{order:2;background:#fff;border-radius:8px;max-height:340px;flex:none}main.enej .der{order:3}main.enej .pan{order:4;margin:0}main.enej ol{margin:0}
+.print{margin-bottom:0}main.pr{padding-bottom:12px}}
+i{font-style:normal}
+</style></head><body><style>.volver{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 12px 0;font-size:14px;color:#5d6b7a}.volver a{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:0;padding:0 12px 0 4px;background:none;border:0;color:#1259b8;font-weight:600;font-size:16px;text-decoration:none}.volver a:hover{text-decoration:underline}.volver a:focus-visible{outline:3px solid #8db8f0;border-radius:6px}.volver span{display:inline;text-align:right}</style>
+<div class="volver"><a href="../estatica/?v=20261208221901"><svg viewBox="0 0 24 24" style="width:24px;height:24px;margin:0;flex:none;background:none" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Volver</a><span>Estudiación Benjamín 5to año 2026</span></div>
+<main id="m"></main>
+<script>
+const SOLO=/^#cel(\d)$/.exec(location.hash),CEL=matchMedia('(max-width:850px)'),quieto=!!SOLO||matchMedia('(prefers-reduced-motion: reduce)').matches,m=document.getElementById('m');
+const n=(x,k=2)=>(Math.abs(x)<.5*10**-k?0:x).toLocaleString('es-AR',{maximumFractionDigits:k,useGrouping:false}).replace('-','−');
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`,R=x=>`<span class="r">${x}</span>`;
+const H=t=>t.replace(/([A-Za-zΔε])_(\w+)/g,'$1<sub>$2</sub>');
+const sv=t=>t.replace(/_(\w+)/g,(_,b)=>`<tspan dy="4" font-size="11">${b}</tspan><tspan dy="-4">​</tspan>`);
+let tm=0,modo='teo',paso=0,es=0,X=0,timer=null,raf=0,L=[],t0=null;
+const AZ='#1259b8',VE='#1b7a45',NA='#c2500a',IN='#1d2733',GR='#6b7785',MO='#7a3fb0',G=Math.PI/180,g=9.8;
+let tt=1;
+const tx=(x,y,t,c=IN,a='middle',b=0)=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${c};font-weight:${b?700:500};paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round">${sv(t)}</text>`;
+const ln=(x1,y1,x2,y2,c=GR,w=1.5,d='')=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-width="${w}" fill="none" ${d?`stroke-dasharray="${d}"`:''}/>`;
+const ve=(x1,y1,dx,dy,c,w=3,t=1)=>{dx*=t;dy*=t;const l=Math.hypot(dx,dy);if(l<2)return'';const u=dx/l,v=dy/l,h=Math.min(12,l*.6),X=x1+dx,Y=y1+dy,a=X-u*h,b=Y-v*h;return ln(x1,y1,a,b,c,w)+`<path d="M${X} ${Y}L${a-v*h*.42} ${b+u*h*.42}L${a+v*h*.42} ${b-u*h*.42}Z" fill="${c}"/>`};
+const W8=(p,k)=>p>k?1:p===k?tt:0;
+const F=(p,k,x,y,dx,dy,c,l,lx,ly,a='middle',w=3)=>{const t=W8(p,k);return t?ve(x,y,dx,dy,c,p===k?w+1.5:w,t)+(t>.5&&Math.hypot(dx,dy)>2?tx(lx,ly,l,c,a,p===k):''):''};
+const piso=(x1,x2,y)=>{let o=ln(x1,y,x2,y,IN,2.5);for(let x=x1+6;x<x2;x+=14)o+=ln(x,y,x-8,y+9,GR,1.2);return o};
+const caja=(x,y,w,h,t='',c='#e8edf2')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" stroke="${IN}" stroke-width="2" rx="2"/>`+(t?tx(x+w/2,y+h/2+5,t):'');
+const arco=(x,y,r,a,b,c=GR)=>`<path d="M${x+r*Math.cos(a*G)} ${y-r*Math.sin(a*G)}A${r} ${r} 0 ${Math.abs(b-a)>180?1:0} ${b>a?0:1} ${x+r*Math.cos(b*G)} ${y-r*Math.sin(b*G)}" fill="none" stroke="${c}" stroke-width="2"/>`;
+const giro=(x,y,r,c)=>arco(x,y,r,-40,200,c)+ve(x+r*Math.cos(195*G),y-r*Math.sin(195*G),3,11,c,2);
+const q4=()=>modo==='ej'&&paso===5?{F:400,L:.3}:modo==='ej'&&paso===6?{F:100,L:.6}:{F:200,L:.3};
+const s6=x=>{const a=[[100,0],[80*Math.cos(60*G),80*Math.sin(60*G)],[60*Math.cos(x*G),60*Math.sin(x*G)]],X=a[0][0]+a[1][0]+a[2][0],Y=a[1][1]+a[2][1];let al=Math.atan2(Y,X)/G;return{a,X,Y,R:Math.hypot(X,Y),al}};
+const p6={lo:0,hi:360,st:5,x0:150,xl:x=>`Ángulo de F_3 = ${n(x)}°`,out:x=>{const s=s6(x);return[['R_x',n(s.X,1)+' N'],['R_y',n(s.Y,1)+' N'],['R',n(s.R,1)+' N']]}};
+const v8=x=>({R:300+x,M:-(700+6*x),x:(700+6*x)/(300+x)});
+const TM=[
+{tab:'Fuerza',tit:'Estática, elementos fundamentales y fuerza',
+ teo:['La <b>estática</b> es la parte de la mecánica que estudia los cuerpos en equilibrio, es decir, las condiciones que deben cumplir las fuerzas para que un cuerpo en reposo siga en reposo.',
+ 'Trabaja con algunos elementos fundamentales. El <b>punto material</b> es un cuerpo cuyas dimensiones no importan en el problema. El <b>cuerpo rígido</b> es el que no se deforma. La <b>fuerza</b> puede trasladar al cuerpo y el <b>momento</b> puede hacerlo girar.',
+ 'Una <b>fuerza</b> es toda acción capaz de cambiar el estado de reposo o movimiento de un cuerpo, o de deformarlo. Se mide en newton [N]. También se usa el kilogramo fuerza [kgf], que es lo que pesa 1 kg de masa, y equivale a 9,8 N.',
+ 'Es una magnitud vectorial y tiene cuatro características. El <b>punto de aplicación</b> es donde actúa, la <b>dirección</b> es la recta sobre la que actúa, el <b>sentido</b> es hacia dónde apunta sobre esa recta, y el <b>módulo</b> o intensidad es cuánto vale.',
+ 'Varias fuerzas juntas se pueden reemplazar por una sola que produce el mismo efecto, la <b>resultante</b>. La fuerza igual y contraria a la resultante, que deja todo en equilibrio, se llama <b>equilibrante</b>.'],
+ en:'Un cajón de 50 kg está sobre un piso liso, sin rozamiento. Se tira hacia la derecha con F<sub>1</sub> = 200 N y hacia la izquierda con F<sub>2</sub> = 120 N, sobre la misma recta horizontal. Se buscan el peso, las características de F<sub>1</sub>, la resultante y la equilibrante. Positivo hacia la derecha, g = 9,8 m/s².',
+ sc:[{vb:'0 60 400 235',lo:0,hi:250,st:10,x0:120,xl:x=>`Fuerza hacia la izquierda F_2 = ${n(x)} N`,out:x=>[['Resultante',n(200-x)+' N'],['Sentido',x===200?'en equilibrio':x<200?'derecha':'izquierda'],['Equilibrante',n(x-200)+' N']],
+  svg:(x,p)=>{const k=.55,r=(200-x)*k,s=r<0?-1:1;return piso(20,380,215)+caja(150,135,100,80)+tx(200,158,'50 kg')+ve(250,175,200*k,0,AZ,p===3?5:3)+tx(318,165,'F_1 = 200 N',AZ,'middle',p===3)+ve(150,175,-x*k,0,VE)+(x?tx(Math.max(62,150-x*k/2-8),165,`F_2 = ${n(x)} N`,VE):'')+`<circle cx="250" cy="175" r="${p===3?6:3.5}" fill="${AZ}"/>`+F(p,1,200,175,0,90,MO,'P = 490 N',212,262,'start')+F(p,4,200,105,r,0,NA,`R = ${n(200-x)} N`,200+s*8,92,s>0?'start':'end',4)+F(p,5,200,105,-r,0,GR,`E = ${n(x-200)} N`,200-s*8,92,s>0?'end':'start',4)}}],
+ st:[
+ {t:'Peso del cajón',f:`P = m · g = 50 kg · 9,8 m/s² = ${R('490 N')}`,d:'El peso es la fuerza con que la Tierra atrae al cuerpo, siempre vertical y hacia abajo. P peso [N], m masa [kg], g aceleración de la gravedad [m/s²].'},
+ {t:'Peso en kilogramos fuerza',f:`P = ${fr('490 N','9,8 N/kgf')} = ${R('50 kgf')}`,d:'En kgf el número coincide con la masa en kg, pero son magnitudes distintas. La masa es cantidad de materia y el peso es una fuerza.'},
+ {t:'Características de F_1',f:`Punto de aplicación, ${R('borde derecho')}<br>Dirección, ${R('horizontal')}<br>Sentido, ${R('hacia la derecha')}<br>Módulo, ${R('200 N')}`,d:'Con las cuatro características la fuerza queda definida por completo.'},
+ {t:'Resultante',f:`R = F_1 − F_2 = 200 N − 120 N = ${R('80 N')}`,d:'Al estar sobre la misma recta se suman con su signo. Dio positivo, por lo que apunta hacia la derecha. R resultante horizontal [N]. El peso no interviene porque lo sostiene el piso.'},
+ {t:'Equilibrante',f:`E = −R = ${R('−80 N')}`,d:'E equilibrante [N]. Tiene el mismo módulo y dirección que la resultante, con sentido contrario, hacia la izquierda.'},
+ {t:'Comprobación',f:`F_1 − F_2 + E = 200 − 120 − 80 = ${R('0')}`,d:'La suma da cero, por lo que el cajón queda en equilibrio en la dirección horizontal.'}]},
+{tab:'Acción y reacción',tit:'Principio de acción y reacción',
+ teo:['Cuando un cuerpo ejerce una fuerza sobre otro, el segundo ejerce sobre el primero una fuerza de <b>igual módulo, igual dirección y sentido contrario</b>. Es la tercera ley de Newton. Una de las dos se llama acción y la otra reacción, y aparecen siempre juntas.',
+ 'Acción y reacción <b>no se anulan entre sí</b>, porque actúan sobre cuerpos distintos. Para estudiar el equilibrio de un cuerpo se consideran solamente las fuerzas que actúan sobre él.',
+ 'Cuando un objeto se apoya en una superficie, la superficie lo empuja con una fuerza perpendicular llamada <b>normal</b>. La normal no es la reacción del peso. La reacción del peso es la fuerza con que el objeto atrae a la Tierra.',
+ 'Para no confundirse conviene dibujar los cuerpos separados, y en cada contacto poner las dos fuerzas, una en cada cuerpo.'],
+ en:'Un bloque A de 10 kg está apoyado sobre un bloque B de 20 kg, y este sobre el piso. Todo está en reposo. Se buscan todas las fuerzas de contacto, indicando los pares de acción y reacción. Se toma g = 9,8 m/s². En el dibujo los cuerpos están separados para que se vean las fuerzas.',
+ sc:[{vb:'0 70 400 345',lo:5,hi:15,st:1,x0:10,xl:x=>`Masa del bloque A = ${n(x)} kg`,out:x=>[['Peso de A',n(x*g,1)+' N'],['Entre A y B',n(x*g,1)+' N'],['Entre B y piso',n((x+20)*g,1)+' N']],
+  svg:(x,p)=>{const k=.2,a=x*g,b=196,l=a*k,N=(a+b)*k;return caja(140,85,120,50)+tx(153,106,'A',IN,'start',1)+caja(130,215,140,60)+tx(143,236,'B',IN,'start',1)+piso(90,310,350)+
+   F(p,1,200,110,0,l,MO,`P_A = ${n(a,1)} N`,272,116,'start')+F(p,2,175,135+l,0,-l,AZ,`B sobre A = ${n(a,1)} N`,164,155,'end')+F(p,3,225,215-l,0,l,AZ,`A sobre B = ${n(a,1)} N`,236,205,'start')+F(p,4,200,235,0,b*k,MO,'P_B = 196 N',282,250,'start')+F(p,5,175,275+N,0,-N,VE,`Piso sobre B = ${n(a+b,1)} N`,164,310,'end')+F(p,6,225,350,0,N,VE,`B sobre piso = ${n(a+b,1)} N`,236,392,'start')}}],
+ st:[
+ {t:'Peso del bloque A',f:`P_A = m_A · g = 10 kg · 9,8 m/s² = ${R('98 N')}`,d:'P_A peso de A [N], m_A masa de A [kg], g aceleración de la gravedad [m/s²].'},
+ {t:'Fuerza de B sobre A',f:`N_A − P_A = 0 → N_A = ${R('98 N')} hacia arriba`,d:'A está en reposo, por lo que la fuerza que recibe desde abajo equilibra su peso. N_A normal que B ejerce sobre A [N].'},
+ {t:'Reacción, fuerza de A sobre B',f:`Igual módulo y sentido contrario → ${R('98 N')} hacia abajo`,d:'Forma el par de acción y reacción con la anterior. Una actúa sobre A y la otra sobre B.'},
+ {t:'Peso del bloque B',f:`P_B = m_B · g = 20 kg · 9,8 m/s² = ${R('196 N')}`,d:'P_B peso de B [N], m_B masa de B [kg].'},
+ {t:'Fuerza del piso sobre B',f:`N_B − P_B − 98 N = 0<br>N_B = 196 N + 98 N = ${R('294 N')} hacia arriba`,d:'Sobre B actúan su peso, el empuje de A hacia abajo y la normal del piso. N_B normal que el piso ejerce sobre B [N].'},
+ {t:'Reacción, fuerza de B sobre el piso',f:`Igual módulo y sentido contrario → ${R('294 N')} hacia abajo`,d:'Coincide con el peso total, 98 + 196 = 294 N. El piso soporta los dos bloques.'}]},
+{tab:'Escalas',tit:'Representación gráfica y analítica de fuerzas, escalas',
+ teo:['Una fuerza se representa <b>gráficamente</b> con una flecha. El origen marca el punto de aplicación, la inclinación da la dirección, la punta da el sentido, y el largo representa el módulo.',
+ 'Para pasar de newton a centímetros se usa una <b>escala de fuerzas</b>, que indica cuántos newton vale cada centímetro del dibujo. Una escala de 50 N/cm significa que 1 cm representa 50 N.',
+ 'La forma <b>analítica</b> usa números en lugar de dibujos. La fuerza se expresa con su módulo y su ángulo, o con sus dos componentes sobre los ejes x e y.',
+ 'El método gráfico es rápido y deja ver el problema, pero su exactitud depende de la regla y del transportador. El analítico es exacto. Se suelen usar los dos, uno para resolver y el otro para controlar.'],
+ en:'Una fuerza de 250 N forma 30° con el eje x. Se la dibuja con una escala de 50 N/cm y se miden sus componentes con una regla. Se buscan el largo de la flecha, las componentes por los dos métodos, el error del método gráfico y la escala para que una fuerza de 900 N entre en 6 cm.',
+ sc:[{vb:'0 30 400 260',lo:0,hi:90,st:5,x0:30,xl:x=>`Ángulo con el eje x = ${n(x)}°`,out:x=>[['F_x',n(250*Math.cos(x*G),1)+' N'],['F_y',n(250*Math.sin(x*G),1)+' N'],['Largo de F','5 cm']],
+  svg:(x,p)=>{let o='';for(let i=0;i<=7;i++)o+=ln(60+40*i,50,60+40*i,250,'#dde3e9',1)+(i?tx(60+40*i,266,''+i,GR):'');for(let i=0;i<=5;i++)o+=ln(60,250-40*i,340,250-40*i,'#dde3e9',1)+(i?tx(50,255-40*i,''+i,GR,'end'):'');const X=200*Math.cos(x*G),Y=200*Math.sin(x*G);
+   o+=ve(60,250,300,0,IN,1.5)+ve(60,250,0,-212,IN,1.5)+tx(372,254,'x')+tx(74,44,'y')+tx(200,284,'1 cm = 50 N',GR);
+   if(W8(p,2))o+=ln(60+X,250-Y,60+X,250,GR,1.5,'5 4')+ln(60+X,250-Y,60,250-Y,GR,1.5,'5 4');
+   o+=F(p,2,60,250,X,0,VE,'F_x',60+X*.78,242,'middle',4)+F(p,2,60,250,0,-Y,MO,'F_y',68,250-Y/2+4,'start',4)+F(p,1,60,250,X,-Y,AZ,'F = 250 N',60+X/2-6,250-Y/2-14,x>60?'start':'end',4);
+   return o+(x>=15?arco(60,250,70,0,x)+tx(60+92*Math.cos(x/2*G),255-92*Math.sin(x/2*G),n(x)+'°',GR):'')}}],
+ st:[
+ {t:'Largo de la flecha',f:`L = ${fr('F','Esc')} = ${fr('250 N','50 N/cm')} = ${R('5 cm')}`,d:'L largo de la flecha en el dibujo [cm], F módulo de la fuerza [N], Esc escala de fuerzas [N/cm].'},
+ {t:'Componentes medidas con la regla',f:`F_x = 4,3 cm · 50 N/cm = ${R('215 N')}<br>F_y = 2,5 cm · 50 N/cm = ${R('125 N')}`,d:'Se trazan líneas desde la punta hasta cada eje y se mide. F_x componente horizontal [N], F_y componente vertical [N].'},
+ {t:'Componentes por cálculo',f:`F_x = F · cos 30° = 250 · 0,866 = ${R('216,5 N')}<br>F_y = F · sen 30° = 250 · 0,5 = ${R('125 N')}`,d:'El coseno da el cateto adyacente al ángulo y el seno da el opuesto.'},
+ {t:'Comprobación del módulo',f:`F = √(F_x² + F_y²) = √(216,5² + 125²) = ${R('250 N')}`,d:'Por Pitágoras, las componentes tienen que reconstruir la fuerza original.'},
+ {t:'Error del método gráfico',f:`e = ${fr('215 − 216,5','216,5')} · 100 = ${R('−0,7 %')}`,d:'e error relativo de F_x [%]. Aparece porque la regla aprecia hasta el milímetro, que en esta escala equivale a 5 N.'},
+ {t:'Elección de otra escala',f:`Esc = ${fr('F','L')} = ${fr('900 N','6 cm')} = ${R('150 N/cm')}`,d:'Con 50 N/cm la flecha mediría 18 cm. Cuanto mayor es el valor de la escala, más chico queda el dibujo.'}]},
+{tab:'Momento',tit:'Momento estático de una fuerza y su representación vectorial',
+ teo:['El <b>momento</b> de una fuerza respecto de un punto mide su capacidad de hacer girar al cuerpo alrededor de ese punto. Vale <b>M = F · d</b>, donde F es la fuerza [N] y d es el brazo [m], por lo que se mide en N·m.',
+ 'El <b>brazo</b> es la distancia <b>perpendicular</b> desde el punto hasta la recta de acción de la fuerza. No siempre coincide con el largo de la herramienta. Si la recta de acción pasa por el punto, el brazo es cero y la fuerza no produce giro.',
+ 'El signo indica el sentido de giro. Acá se toma <b>positivo el antihorario</b> y negativo el horario. Es una convención, y se puede usar la contraria siempre que se mantenga en todo el problema.',
+ 'El momento es un vector. Su dirección es perpendicular al plano que forman la fuerza y el punto, y su sentido sale de la <b>regla de la mano derecha</b>. Si los dedos acompañan el giro, el pulgar señala hacia dónde apunta el vector.'],
+ en:'Con una llave de 0,3 m se ajusta una tuerca aplicando 200 N en el extremo. Primero la fuerza es perpendicular a la llave y después forma 30° con ella. Se buscan el momento en cada caso, la fuerza necesaria para recuperar el momento inicial, el efecto de usar una llave de 0,6 m y la representación vectorial.',
+ sc:[{nom:'Llave',vb:'0 35 400 257',lo:10,hi:90,st:5,x0:90,xl:x=>`Ángulo entre la fuerza y la llave = ${n(x)}°`,out:x=>{const q=q4(),d=q.L*Math.sin(x*G);return[['Fuerza',n(q.F)+' N'],['Brazo d',n(d,3)+' m'],['Momento',n(q.F*d,1)+' N·m']]},
+  svg:(x,p)=>{const q=q4(),l=q.L*110/.3,B=[70,165],E=[70+l,165],u=[Math.cos(x*G),-Math.sin(x*G)],s=-l*u[0],f=[E[0]+u[0]*s,E[1]+u[1]*s],L=q.F*.45,d=q.L*Math.sin(x*G);
+   return `<path d="M${B[0]} ${B[1]-9}H${E[0]+6}a9 9 0 0 1 0 18H${B[0]}z" fill="#dbe2e9" stroke="${IN}" stroke-width="2"/><circle cx="70" cy="165" r="20" fill="#dbe2e9" stroke="${IN}" stroke-width="2"/><path d="M81 165l-5.500 9.500h-11l-5.500 -9.500l5.500 -9.500h11z" fill="#fff" stroke="${IN}" stroke-width="2"/>`+tx(20,170,'O',IN,'middle',1)+ln(f[0]-u[0]*18,f[1]-u[1]*18,E[0]+u[0]*(L+18),E[1]+u[1]*(L+18),GR,1.3,'6 5')+(x<90?ln(B[0],B[1],f[0],f[1],NA,3.5)+tx(Math.max(52,f[0]),Math.min(287,Math.max(212,f[1]+24)),`d = ${n(d,3)} m`,NA,'middle',1):'')+ve(E[0],E[1],u[0]*L,u[1]*L,AZ,4,p===1||p===5?tt:1)+tx(Math.min(E[0]+u[0]*L+10,310),E[1]+u[1]*L+(x>60?14:-10),`F = ${n(q.F)} N`,AZ,'start',1)+tx((B[0]+E[0])/2+(q.L>.3?30:13),148,`L = ${n(q.L)} m`)+(x<90?arco(E[0],E[1],30,0,x)+ln(E[0]+12,E[1],E[0]+46,E[1],GR,1.2,'4 3')+tx(E[0]+50,E[1]+6,n(x)+'°',GR,'start'):'')+giro(70,165,38,NA)+tx(70,112,`M = ${n(q.F*d,1)} N·m`,NA,'middle',1)}},
+ {nom:'Vector momento',vb:'0 20 400 255',lo:50,hi:200,st:10,x0:200,xl:x=>`Fuerza perpendicular F = ${n(x)} N`,out:x=>[['Módulo de M',n(x*.3,1)+' N·m'],['Dirección','perpendicular'],['Sentido','saliente']],
+  svg:(x,p)=>`<path d="M30 250L130 150H380L280 250Z" fill="#e8eef5" stroke="${GR}" stroke-width="1.5"/>`+tx(318,244,'plano',GR,'start')+ln(150,205,280,205,IN,6)+`<circle cx="150" cy="205" r="7" fill="${IN}"/>`+tx(134,222,'O',IN,'middle',1)+ve(280,205,x*.22,-x*.22,AZ,4)+tx(288+x*.22,208-x*.22,`F`,AZ,'start',1)+`<path d="M185 214A38 15 0 1 0 172 218" fill="none" stroke="${NA}" stroke-width="2"/>`+F(p,7,150,205,0,-x*.75,NA,`M = ${n(x*.3,1)} N·m`,164,205-x*.75+12,'start',5)}],
+ st:[
+ {s:0,x:90,t:'Momento con la fuerza perpendicular',f:`M = F · d = 200 N · 0,3 m = ${R('60 N·m')}`,d:'Al ser perpendicular, el brazo es todo el largo de la llave. M momento respecto de O [N·m], F fuerza [N], d brazo [m].'},
+ {s:0,x:90,t:'Signo del momento',f:`Giro antihorario → M = ${R('+60 N·m')}`,d:'La fuerza tiende a girar la llave en sentido contrario a las agujas del reloj, que acá se toma positivo.'},
+ {s:0,x:30,t:'Brazo con la fuerza a 30°',f:`d = L · sen 30° = 0,3 m · 0,5 = ${R('0,15 m')}`,d:'El brazo es la distancia perpendicular desde O hasta la recta de acción, dibujada en línea de trazos. L largo de la llave [m].'},
+ {s:0,x:30,t:'Momento con la fuerza a 30°',f:`M = 200 N · 0,15 m = ${R('30 N·m')}`,d:'Con la misma fuerza se logra la mitad del momento, porque el brazo es la mitad.'},
+ {s:0,x:30,t:'Fuerza necesaria a 30° para llegar a 60 N·m',f:`F = ${fr('M','d')} = ${fr('60 N·m','0,15 m')} = ${R('400 N')}`,d:'Hace falta el doble de fuerza para compensar el brazo más corto.'},
+ {s:0,x:90,t:'Llave de 0,6 m con fuerza perpendicular',f:`F = ${fr('60 N·m','0,6 m')} = ${R('100 N')}`,d:'Con el doble de brazo alcanza con la mitad de la fuerza inicial. Por eso una llave larga facilita el trabajo.'},
+ {s:1,t:'Representación vectorial',f:`Módulo ${R('60 N·m')}, dirección ${R('perpendicular al plano')}, sentido ${R('saliente')}`,d:'Corresponde al primer caso. Por la regla de la mano derecha, un giro antihorario da un vector que sale del plano hacia quien lo mira.'}]},
+{tab:'Componentes',tit:'Componentes rectangulares y sumatoria de fuerzas',
+ teo:['Toda fuerza inclinada se puede reemplazar por dos fuerzas perpendiculares entre sí, una horizontal y otra vertical, que juntas producen el mismo efecto. Son sus <b>componentes rectangulares</b>.',
+ 'Si el ángulo α se mide desde la horizontal, la componente horizontal es <b>F · cos α</b> y la vertical es <b>F · sen α</b>, ambas en newton. El signo depende del sentido, positivo hacia la derecha y hacia arriba.',
+ 'La <b>sumatoria de fuerzas</b>, escrita con la letra griega Σ, es la suma con signo de todas las componentes sobre un mismo eje. Se hace una para x y otra para y.',
+ 'Cuando las fuerzas pasan todas por un mismo punto, el cuerpo está en equilibrio si las dos sumatorias dan cero, <b>ΣF<sub>x</sub> = 0</b> y <b>ΣF<sub>y</sub> = 0</b>. Con esas dos ecuaciones se pueden encontrar hasta dos fuerzas desconocidas.'],
+ en:'Un cajón que pesa 200 N se tira con una soga a 30° de la horizontal con una fuerza T = 150 N, y no llega a moverse por el rozamiento con el piso. Se buscan las componentes de T, la normal del piso y la fuerza de rozamiento. Se considera que todas las fuerzas pasan por el centro del cajón.',
+ sc:[{vb:'0 50 400 275',lo:0,hi:80,st:5,x0:30,xl:x=>`Ángulo de la soga = ${n(x)}°`,out:x=>[['T_x',n(150*Math.cos(x*G),1)+' N'],['Normal',n(200-150*Math.sin(x*G),1)+' N'],['Rozamiento',n(150*Math.cos(x*G),1)+' N']],
+  svg:(x,p)=>{const k=.7,X=105*Math.cos(x*G),Y=105*Math.sin(x*G),c=[170,165],N=200-150*Math.sin(x*G);return caja(115,125,110,80,'','#f1f4f7')+piso(30,370,205)+
+   (W8(p,1)?ln(c[0]+X,c[1]-Y,c[0]+X,c[1],GR,1.3,'5 4'):'')+(W8(p,2)?ln(c[0]+X,c[1]-Y,c[0],c[1]-Y,GR,1.3,'5 4'):'')+ve(...c,0,140,MO)+tx(182,300,'P = 200 N',MO,'start')+F(p,3,...c,0,-N*k,VE,`N = ${n(N,1)} N`,160,Math.max(66,c[1]-N*k+6),'end')+F(p,4,...c,-X,0,NA,`F_r = ${n(X/k,1)} N`,Math.min(108,c[0]-X/2),c[1]+22,'end')+F(p,1,...c,X,0,AZ,'T_x',c[0]+X-4,c[1]+19,'middle',2)+F(p,2,...c,0,-Y,AZ,'T_y',c[0]+7,c[1]-Y/2-2,'start',2)+ve(...c,X,-Y,AZ,4)+tx(c[0]+X+8,c[1]-Y-4,'T = 150 N',AZ,'start',1)+(x>=20?arco(...c,46,0,x)+tx(c[0]+64*Math.cos(x/2*G),c[1]-64*Math.sin(x/2*G)+5,n(x)+'°',GR):'')+`<circle cx="170" cy="165" r="4.500" fill="${IN}"/>`}}],
+ st:[
+ {t:'Componente horizontal de la soga',f:`T_x = T · cos 30° = 150 N · 0,866 = ${R('129,9 N')}`,d:'Es la parte que intenta arrastrar el cajón. T fuerza de la soga [N], T_x componente horizontal [N].'},
+ {t:'Componente vertical de la soga',f:`T_y = T · sen 30° = 150 N · 0,5 = ${R('75 N')}`,d:'Es la parte que intenta levantar el cajón. T_y componente vertical [N].'},
+ {t:'Sumatoria vertical, normal del piso',f:`ΣF_y = N + T_y − P = 0<br>N = P − T_y = 200 N − 75 N = ${R('125 N')}`,d:'N normal del piso [N], P peso [N]. Es menor que el peso porque la soga sostiene una parte.'},
+ {t:'Sumatoria horizontal, rozamiento',f:`ΣF_x = T_x − F_r = 0<br>F_r = T_x = ${R('129,9 N')}`,d:'F_r fuerza de rozamiento [N]. Apunta hacia la izquierda, en contra del movimiento que se intenta producir.'},
+ {t:'Comprobación',f:`ΣF_x = 129,9 − 129,9 = ${R('0')}<br>ΣF_y = 125 + 75 − 200 = ${R('0')}`,d:'Las dos sumatorias dan cero, por lo que el cajón está en equilibrio.'},
+ {x:0,t:'Comparación con la soga horizontal',f:`T_x = 150 N, T_y = 0 → N = ${R('200 N')}, F_r = ${R('150 N')}`,d:'Con 0° toda la fuerza arrastra y nada levanta, por lo que el piso vuelve a sostener todo el peso. Para que siga quieto, el rozamiento tiene que llegar a 150 N.'}]},
+{tab:'Concurrentes',tit:'Sistemas de fuerzas concurrentes en el plano',
+ teo:['Un sistema de fuerzas es <b>concurrente</b> cuando las rectas de acción de todas las fuerzas se cortan en un mismo punto. Como la resultante pasa por ese punto, solo hace falta encontrar su módulo, su dirección y su sentido.',
+ 'Con dos fuerzas se puede usar la <b>regla del paralelogramo</b>. Con tres o más conviene el <b>polígono de fuerzas</b>, que consiste en dibujar a escala una fuerza a continuación de la otra. La resultante va desde el origen de la primera hasta la punta de la última.',
+ 'El orden en que se dibujan no cambia el resultado. Si el polígono <b>cierra solo</b>, es decir, si la última punta cae sobre el primer origen, la resultante es cero y el sistema está en equilibrio.',
+ 'En forma analítica se descompone cada fuerza, se suman las componentes de cada eje y con esos dos valores se calcula el módulo por Pitágoras y el ángulo con la tangente.'],
+ en:'En un punto concurren tres fuerzas, F<sub>1</sub> = 100 N a 0°, F<sub>2</sub> = 80 N a 60° y F<sub>3</sub> = 60 N a 150°. Los ángulos se miden desde el eje x positivo en sentido antihorario. Se busca la resultante en forma analítica y se comprueba con el polígono de fuerzas.',
+ sc:[{nom:'Sistema de fuerzas',vb:'0 20 400 265',...p6,
+  svg:(x,p)=>{const s=s6(x),k=1.05,c=[170,195],D=['F_1','F_2','F_3'],C=[AZ,VE,MO];let o=ln(50,195,320,195,'#aab5c0',1.2)+ln(170,40,170,275,'#aab5c0',1.2)+tx(332,200,'x',GR)+tx(170,34,'y',GR);
+   s.a.forEach(([X,Y],i)=>{const l=Math.hypot(X,Y);if(p===i+1||p>90&&i===2)o+=ln(c[0]+X*k,c[1]-Y*k,c[0]+X*k,c[1],C[i],1.3,'4 3')+ln(c[0]+X*k,c[1]-Y*k,c[0],c[1]-Y*k,C[i],1.3,'4 3');o+=ve(...c,X*k,-Y*k,C[i],p===i+1?5:3,p===i+1?tt:1)+tx(c[0]+X*k*(1+16/l),c[1]-Y*k*(1+16/l)+(i?5:-9),D[i],C[i],'middle',1)});
+   if(W8(p,4)&&p<8)o+=F(p,4,...c,s.X*k,0,NA,'R_x',c[0]+s.X*k/2,c[1]+20,'middle',2);if(W8(p,5)&&p<8)o+=F(p,5,...c,0,-s.Y*k,NA,'R_y',c[0]-8,c[1]-s.Y*k/2-14,'end',2);
+   return o+F(p,6,...c,s.X*k,-s.Y*k,NA,`R = ${n(s.R,1)} N`,Math.min(c[0]+s.X*k+10,300),c[1]-s.Y*k+(s.Y<0?18:-8),'start',4.5)+(p===7||p>90?arco(...c,34,0,s.al,NA)+tx(c[0]+54*Math.cos(s.al/2*G),c[1]-54*Math.sin(s.al/2*G)+5,n(s.al,1)+'°',NA,'start'):'')+`<circle cx="170" cy="195" r="4.500" fill="${IN}"/>`}},
+ {nom:'Polígono de fuerzas',vb:'0 30 400 270',...p6,
+  svg:(x,p)=>{const s=s6(x),k=1.2,C=[AZ,VE,MO];let c=[110,220],o='',t=p===8?tt*4:9;s.a.forEach(([X,Y],i)=>{const u=Math.max(0,Math.min(1,t-i)),l=Math.hypot(X,Y);if(u)o+=ve(...c,X*k,-Y*k,C[i],3.5,u)+tx(c[0]+X*k/2+Y/l*18,c[1]-Y*k/2+X/l*18+5,'F_'+(i+1),C[i],'middle',1);c=[c[0]+X*k,c[1]-Y*k]});const u=Math.max(0,Math.min(1,t-3));return o+(u?ve(110,220,s.X*k,-s.Y*k,NA,5,u)+tx(110+s.X*k/2-10,220-s.Y*k/2-10,`R = ${n(s.R,1)} N`,NA,'end',1):'')+`<circle cx="110" cy="220" r="5" fill="${IN}"/>`+tx(104,242,'origen',GR)}}],
+ st:[
+ {s:0,t:'Componentes de F_1',f:`F_1x = 100 · cos 0° = ${R('100 N')} &nbsp; F_1y = 100 · sen 0° = ${R('0')}`,d:'F_1 está sobre el eje x, por lo que no tiene componente vertical. F_1x y F_1y componentes [N].'},
+ {s:0,t:'Componentes de F_2',f:`F_2x = 80 · cos 60° = ${R('40 N')} &nbsp; F_2y = 80 · sen 60° = ${R('69,3 N')}`,d:'Apunta hacia la derecha y hacia arriba, las dos son positivas. F_2x y F_2y componentes [N].'},
+ {s:0,t:'Componentes de F_3',f:`F_3x = 60 · cos 150° = ${R('−52 N')} &nbsp; F_3y = 60 · sen 150° = ${R('30 N')}`,d:'La horizontal es negativa porque apunta hacia la izquierda. Al medir el ángulo desde el eje x positivo, el signo sale solo. F_3x y F_3y componentes [N].'},
+ {s:0,t:'Suma horizontal',f:`R_x = ΣF_x = 100 + 40 − 52 = ${R('88 N')}`,d:'R_x componente horizontal de la resultante [N].'},
+ {s:0,t:'Suma vertical',f:`R_y = ΣF_y = 0 + 69,3 + 30 = ${R('99,3 N')}`,d:'R_y componente vertical de la resultante [N].'},
+ {s:0,t:'Módulo de la resultante',f:`R = √(R_x² + R_y²) = √(88² + 99,3²) = ${R('132,7 N')}`,d:'R módulo de la resultante [N], por Pitágoras.'},
+ {s:0,t:'Dirección de la resultante',f:`α = arctg ${fr('R_y','R_x')} = arctg ${fr('99,3','88')} = ${R('48,4°')}`,d:'α ángulo de R con el eje x [°]. Como las dos componentes son positivas, apunta hacia la derecha y hacia arriba.'},
+ {s:1,t:'Comprobación con el polígono de fuerzas',f:`Con escala 20 N/cm, R mide 6,6 cm → ${R('132 N')}`,d:'Las flechas miden 5 cm, 4 cm y 3 cm, una a continuación de la otra. El resultado gráfico se aproxima a los 132,7 N calculados.'}]},
+{tab:'Varignon',tit:'Hipótesis de rigidez y teorema de Varignon',
+ teo:['La <b>hipótesis de rigidez</b> supone que los cuerpos no se deforman, o sea que la distancia entre dos puntos cualesquiera no cambia aunque actúen fuerzas. Ningún cuerpo real es así, pero en estática la deformación suele ser tan chica que se desprecia.',
+ 'Gracias a esa hipótesis, una fuerza se puede <b>deslizar sobre su recta de acción</b> sin que cambie su efecto sobre el equilibrio del cuerpo. Lo que no se puede es pasarla a otra recta paralela sin agregar un momento.',
+ 'El <b>teorema de Varignon</b> dice que el momento de la resultante respecto de un punto es igual a la suma de los momentos de todas las fuerzas respecto de ese mismo punto.',
+ 'Sirve para ubicar la resultante de un sistema <b>no concurrente</b>, por ejemplo varias fuerzas paralelas sobre una viga. Primero se suman las fuerzas para obtener R, después se suman los momentos, y con los dos valores se despeja la distancia.'],
+ en:'Sobre una viga actúan tres fuerzas verticales hacia abajo, F<sub>1</sub> = 100 N a 1 m del extremo A, F<sub>2</sub> = 200 N a 3 m y F<sub>3</sub> = 100 N a 6 m. Se buscan el módulo de la resultante y su posición. Positivo hacia arriba para las fuerzas y antihorario para los momentos.',
+ sc:[{vb:'0 45 400 300',lo:0,hi:200,st:10,x0:100,xl:x=>`Fuerza F_3 = ${n(x)} N`,out:x=>{const v=v8(x);return[['Resultante',n(v.R)+' N'],['Suma de momentos',n(v.M)+' N·m'],['Posición x',n(v.x)+' m']]},
+  svg:(x,p)=>{const k=.35,v=v8(x),X=50+50*v.x,f=[[1,100,AZ],[3,200,VE],[6,x,MO]];let o=`<rect x="50" y="150" width="310" height="14" fill="#dbe2e9" stroke="${IN}" stroke-width="2"/>`+tx(34,163,'A',IN,'middle',1);
+   f.forEach(([d,F0,c],i)=>{const a=50+50*d,h=p===i+2;o+=ve(a,150-F0*k,0,F0*k,c,h?5:3)+(F0?tx(a,150-F0*k-9,`F_${i+1} = ${n(F0)} N`,c,i===2?'middle':'middle',h).replace(/x="350"/,'x="342"'):'');if(h)o+=ln(50,182,50+50*d*tt,182,c,2.5)+ln(50,176,50,188,c,2)+ln(a,176,a,188,c,2)+tx(50+25*d+(d<2?10:0),204,`${d} m`,c,'middle',1)});
+   if(p<2||p>90||p===5)for(const d of[1,3,6])o+=ln(50+50*d,164,50+50*d,171,GR)+tx(50+50*d+(d===3?-14:0),186,d+' m',GR);
+   const des=p===7?45*tt:0,X0=p<6?375:X;if(p>=6){if(p>=7)o+=ln(X,92,X,338,NA,1.3,'6 5');o+=ln(50,222,X,222,NA,2)+ln(50,216,50,228,NA,2)+tx((50+X)/2-8,243,`x = ${n(v.x)} m`,NA,'middle',1)+ve(X,164+(p===7?des*.6:0),0,v.R*k*(p===7?.85:1),NA,5,p===6?tt:1)+tx(X+12,290,`R = ${n(v.R)} N`,NA,'start',1)}
+   else if(p>=1)o+=ve(200,205,0,v.R*k*.85,NA,4,p===1?tt:1)+tx(212,300,`R = ${n(v.R)} N, ¿dónde?`,NA,'start',1);return o}}],
+ st:[
+ {t:'Módulo de la resultante',f:`R = −F_1 − F_2 − F_3 = −100 − 200 − 100 = ${R('−400 N')}`,d:'El signo negativo indica que apunta hacia abajo. Las fuerzas son paralelas, por lo que se suman directamente. R resultante [N].'},
+ {t:'Momento de F_1 respecto de A',f:`M_1 = −F_1 · d_1 = −100 N · 1 m = ${R('−100 N·m')}`,d:'Negativo porque tiende a girar la viga en sentido horario alrededor de A. M_1 momento [N·m], d_1 distancia desde A [m].'},
+ {t:'Momento de F_2 respecto de A',f:`M_2 = −F_2 · d_2 = −200 N · 3 m = ${R('−600 N·m')}`,d:'M_2 momento [N·m], d_2 distancia desde A [m].'},
+ {t:'Momento de F_3 respecto de A',f:`M_3 = −F_3 · d_3 = −100 N · 6 m = ${R('−600 N·m')}`,d:'F_3 es la mitad de F_2 pero está al doble de distancia, por lo que produce el mismo momento. M_3 momento [N·m], d_3 distancia desde A [m].'},
+ {t:'Suma de momentos',f:`ΣM_A = −100 − 600 − 600 = ${R('−1300 N·m')}`,d:'ΣM_A suma de los momentos respecto de A [N·m].'},
+ {t:'Teorema de Varignon',f:`R · x = ΣM_A → x = ${fr('ΣM_A','R')} = ${fr('−1300 N·m','−400 N')} = ${R('3,25 m')}`,d:'El momento de la resultante debe ser igual a la suma de los momentos. x distancia desde A hasta la recta de acción de R [m].'},
+ {t:'Aplicación de la hipótesis de rigidez',f:`R se desliza sobre su recta y sigue dando ${R('−400 N · 3,25 m = −1300 N·m')}`,d:'Puede apoyarse arriba o colgar abajo de la viga, ya que la distancia perpendicular hasta A no cambia.'}]}];
+function fig(svg,e,s,x,p){svg.setAttribute('viewBox',s.vb);svg.innerHTML=s.svg(x,p)}
+const li=(s,i,c='')=>`<li class="${c}"><div class="t">${i+1}. ${H(s.t)}</div><div class="f">${H(s.f)}</div><div class="d">${H(s.d)}</div></li>`;
+const pan=(s,x)=>`<div class="out">${s.out(x).map(([a,b])=>`<div>${H(a)}<b>${b}</b></div>`).join('')}</div>`;
+const cab='Estática, temas del 1er trimestre';
+if(SOLO){const e=TM[+SOLO[1]];m.className='pr print';m.innerHTML=`<h1>${cab}</h1><h2>${+SOLO[1]+1}. ${e.tit}</h2><div class="card teo">${e.teo.map(p=>`<p>${p}</p>`).join('')}</div><h3>Ejercicio</h3><p class="enun">${e.en}</p>${e.sc.map(s=>`<div class="card izq">${s.nom?`<b>${s.nom}</b>`:''}<svg></svg></div>`).join('')}<div class="card"><ol>${e.st.map((s,i)=>li(s,i)).join('')}</ol></div>`;
+ m.querySelectorAll('svg').forEach((v,i)=>fig(v,e,e.sc[i],e.sc[i].x0,99))}
+else{
+ m.innerHTML=`<h1>${cab}</h1><nav class="tabs">${TM.map((e,i)=>`<button data-i="${i}"><i>${i+1}</i> ${e.tab}</button>`).join('')}</nav><h2></h2><div class="modo"><button data-m="teo">Teoría</button><button data-m="ej">Ejercicio</button></div><div class="grid"><div class="card izq"><div class="esc"></div><svg role="img"></svg><div class="pan"><label><span></span><input type="range"></label><div class="o"></div></div></div><div class="card der"></div></div>`;
+ const q=s=>m.querySelector(s),parar=()=>{clearInterval(timer);timer=null},rng=q('input');
+ const dib=()=>{const e=TM[tm],s=e.sc[es];fig(q('svg'),e,s,X,modo==='ej'?paso:99);q('.pan span').innerHTML=H(s.xl(X));q('.o').innerHTML=pan(s,X);};
+ const escena=(k,x)=>{const e=TM[tm],s=e.sc[k];es=k;X=x??s.x0;rng.min=s.lo;rng.max=s.hi;rng.step=s.st;rng.value=X;q('.esc').innerHTML=e.sc.length>1?e.sc.map((z,i)=>`<button data-e="${i}" aria-pressed="${i===k}">${z.nom}</button>`).join(''):'';q('svg').setAttribute('aria-label',e.tit+(s.nom?', '+s.nom:''));dib()};
+ const botones=()=>{const N=TM[tm].st.length;q('.cnt').textContent=`Paso ${paso} de ${N}`;q('.prev').disabled=paso===1;q('.next').disabled=paso===N;q('.play').textContent=timer?'Pausar':paso===N?'Repetir':'Reproducir'};
+ const anim=()=>{cancelAnimationFrame(raf);if(quieto)return;let a;raf=requestAnimationFrame(function f(t){a??=t;const u=Math.min(1,(t-a)/(TM[tm].sc[es].nom==='Polígono de fuerzas'?3200:1100));tt=Math.max(.001,u*u*(3-2*u));fig(q('svg'),TM[tm],TM[tm].sc[es],X,paso);if(u<1)raf=requestAnimationFrame(f)})},fin=()=>{cancelAnimationFrame(raf);tt=1};
+ const ir=p=>{const e=TM[tm],N=e.st.length;paso=Math.max(1,Math.min(N,p));if(paso===N)parar();q('ol').innerHTML=e.st.slice(0,paso).map((s,i)=>li(s,i,i===paso-1?'act':'')).join('');const s=e.st[paso-1];tt=quieto?1:.001;escena(s.s||0,s.x);botones();anim();if(paso>1&&!CEL.matches)q('li.act').scrollIntoView({block:'nearest',behavior:quieto?'auto':'smooth'})};
+ const abrir=(i,mo)=>{parar();fin();tm=i;modo=mo;m.className=mo==='ej'?'enej':'';const e=TM[i];q('h2').textContent=e.tit;m.querySelectorAll('[data-i]').forEach((b,j)=>{b.setAttribute('aria-pressed',j===i);if(j===i&&CEL.matches)b.parentNode.scrollLeft=b.offsetLeft-b.parentNode.offsetLeft-60});m.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mo));const d=q('.der');
+  if(mo==='teo'){d.className='card der teo';d.innerHTML=e.teo.map(p=>`<p>${p}</p>`).join('');escena(0)}
+  else{d.className='card der ej';d.innerHTML=`<details class="enun" open><summary>Enunciado</summary>${e.en}</details><div class="ctl"><button class="prev">Anterior</button><button class="play"></button><button class="next">Siguiente</button><span class="cnt"></span></div><ol></ol>`;if(CEL.matches)q('.izq').before(q('details'));
+   q('.prev').onclick=()=>{parar();ir(paso-1)};q('.next').onclick=()=>{parar();if(CEL.matches)q('details').open=false;ir(paso+1)};q('.play').onclick=()=>{if(timer){parar();return botones()}if(CEL.matches)q('details').open=false;const de=paso===e.st.length?1:paso;timer=setInterval(()=>ir(paso+1),6500);ir(de)};ir(1)}};
+ const limpiar=()=>m.querySelectorAll('.grid>details').forEach(d=>d.remove());
+ m.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;if(d.i){limpiar();abrir(+d.i,modo)}else if(d.m){limpiar();abrir(tm,d.m)}else if(d.e){parar();fin();escena(+d.e);if(modo==='ej')botones()}});
+ rng.oninput=()=>{fin();if(timer){parar();botones()}X=+rng.value;dib()};
+ CEL.addEventListener('change',()=>{const p=paso;limpiar();abrir(tm,modo);if(modo==='ej')ir(p)});
+ addEventListener('keydown',ev=>{if(modo!=='ej'||ev.target===rng)return;if(ev.key==='ArrowRight'){parar();ir(paso+1)}if(ev.key==='ArrowLeft'){parar();ir(paso-1)}});
+ const deHash=()=>{const h=/^#tema([1-7])$/.exec(location.hash);return h?h[1]-1:0};addEventListener('hashchange',()=>{limpiar();abrir(deHash(),'teo')});abrir(deHash(),'teo')}
+</script></body></html>

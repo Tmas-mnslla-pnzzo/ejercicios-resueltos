@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resultante de dos fuerzas en el plano | Estudiación Benjamín 5to año 2026</title>
+<style>
+:root{--ink:#1d2733;--mut:#5d6b7a;--line:#d5dce3;--bg:#f4f6f8;--card:#fff;--az:#1259b8;--na:#c2500a;--naf:#fff1e6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,"Noto Sans","Segoe UI",sans-serif}
+main{max-width:1320px;margin:auto;padding:14px 20px 24px}
+h1{font-size:22px;margin:0}h2{font-size:20px;margin:0 0 4px}
+.top{display:flex;gap:12px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid #aab5c0;border-radius:6px;padding:6px 13px;cursor:pointer}
+button:hover{border-color:var(--az)}button:focus-visible,input:focus-visible{outline:3px solid #8db8f0;outline-offset:2px}
+button[aria-pressed=true],.play{background:var(--az);border-color:var(--az);color:#fff}
+button:disabled{opacity:.4;cursor:default}
+.tabs,.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.enun{color:var(--mut);margin:0 0 10px;max-width:115ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
+svg{display:block;width:100%;height:auto}
+svg text{font-size:15px;fill:var(--ink)}
+.w{fill:none;stroke:var(--ink);stroke-width:2}
+.c{fill:#fff;stroke:var(--ink);stroke-width:2;transition:.3s}
+.on .c{stroke:var(--na);stroke-width:3.5;fill:var(--naf)}
+.arr{stroke:var(--mut);stroke-width:1.5;fill:none}.on .arr{stroke:var(--na);stroke-width:3}
+svg text.q{fill:var(--mut)}svg text.ok{fill:var(--az);font-weight:600}svg .on text,svg text.on{fill:var(--na);font-weight:700}
+.dot{fill:#e0a100}.dot.v{fill:var(--na)}
+.med{display:grid;grid-template-columns:1.5fr 1fr;gap:10px;align-items:center;margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+.med p{margin:0 0 6px;display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
+.med .amp{color:var(--az)}input[type=range]{width:100%;accent-color:var(--az)}
+svg .g text{font-size:12px}svg .g text.e{fill:var(--az);font-weight:600}
+.needle{stroke:var(--na);stroke-width:3;stroke-linecap:round}
+ol{list-style:none;margin:10px 0 0;padding:0}
+li{border-top:1px solid var(--line);padding:7px 8px}
+li.hide{display:none}li.act{background:var(--naf);border-radius:6px;animation:in .45s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.t{font-weight:600}.act .t{color:var(--na)}
+.f{font-size:17px;margin-top:2px;line-height:1.5}
+.fr{display:inline-flex;vertical-align:middle;margin:2px 3px;flex-direction:column;text-align:center;line-height:1.25;font-size:15px}.fr>span:first-child{border-bottom:1.5px solid;padding:0 4px}
+.r{white-space:nowrap;color:var(--az);font-weight:700}
+.d{display:none;color:var(--mut);font-size:14px;margin-top:4px}.act .d,.print .d{display:block}
+sub{font-size:.72em;line-height:0}
+.print .ctl,.print input{display:none}.print .grid{grid-template-columns:600px 1fr}
+.print ol{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin:0}.print{margin-bottom:26px}
+@media(min-width:851px){section:not(.print) .grid>.card:first-child{position:sticky;top:8px}section:not(.print) .ctl{position:sticky;top:0;background:var(--card);padding:8px 0;z-index:1}}
+li{scroll-margin:60px 0 12px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}}
+</style><style>
+.grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+svg text{font-size:17px;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.dat{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 18px;border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.dat p{grid-column:1/-1;margin:0;color:var(--mut);font-size:14px}.dat label{font-variant-numeric:tabular-nums}
+.print .grid{grid-template-columns:700px 1fr}
+@media(max-width:850px){
+main{padding:10px 12px 84px;max-width:560px}h1{font-size:17px}.top{margin-bottom:6px;gap:8px}
+.tabs{width:100%;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}.tabs button{min-height:44px;padding:4px 6px;font-size:14px;line-height:1.2}
+h2{font-size:18px}section:not(.print) h2{display:none}.enun{font-size:15px;margin:6px 0}
+.grid,.print .grid{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+section:not(.print) .grid>.card{display:contents}
+section:not(.print) svg{background:#fff;border-radius:8px}
+section:not(.print) ol{order:2;margin:0}section:not(.print) li:not(.act){display:none}li.act{padding:10px 12px}
+.d{font-size:15px}.dat,.med{order:3}input[type=range]{height:32px}
+section:not(.print) .ctl{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fff;border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:4px 8px}
+.ctl button{min-height:44px;padding:4px}.ctl .cnt{grid-column:1/-1;grid-row:1;text-align:center;font-size:13px;line-height:1.1;color:var(--mut)}
+.print ol{display:block}.print{margin:0}
+.fig text{font-size:19px}.dat{gap:4px 12px}
+}
+</style></head><body><style>.volver{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 12px 0;font-size:14px;color:#5d6b7a}.volver a{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:0;padding:0 12px 0 4px;background:none;border:0;color:#1259b8;font-weight:600;font-size:16px;text-decoration:none}.volver a:hover{text-decoration:underline}.volver a:focus-visible{outline:3px solid #8db8f0;border-radius:6px}.volver span{display:inline;text-align:right}</style>
+<div class="volver"><a href="../estatica/?v=20261208221901"><svg viewBox="0 0 24 24" style="width:24px;height:24px;margin:0;flex:none;background:none" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Volver</a><span>Estudiación Benjamín 5to año 2026</span></div>
+<main id="m"></main>
+<script>
+const CEL=matchMedia('(max-width:850px)'),SOLO=/^#cel(\d)$/.exec(location.hash);
+const PNG=location.hash==='#png'||!!SOLO,quieto=PNG||matchMedia('(prefers-reduced-motion: reduce)').matches;
+const m=document.getElementById('m'),D={F1:100,F2:100,d:4};
+const n=(x,k=1)=>(Math.abs(x)<.5*10**-k?0:x).toLocaleString('es-AR',{maximumFractionDigits:k}).replace('-','−');
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`,R=x=>`<span class="r">${x}</span>`,S=(a,b)=>`${a}<sub>${b}</sub>`;
+const F1=S('F','1'),F2=S('F','2'),F1x=S('F','1x'),F1y=S('F','1y'),F2x=S('F','2x'),F2y=S('F','2y'),Rx=S('R','x'),Ry=S('R','y');
+const s60=Math.sin(Math.PI/3),c60=.5,s45=Math.SQRT1_2;
+function calc(){const a=D.F1*c60,b=D.F1*s60,c=D.F2*s45,e=c,X=a-c,Y=-b-e;return{f1x:a,f1y:b,f2x:c,f2y:e,X,Y,R:Math.hypot(X,Y),al:Math.atan2(Math.abs(Y),Math.abs(X))*180/Math.PI,x:e*D.d/(b+e),lado:Math.abs(X)<.05?'verticalmente hacia abajo':X<0?'hacia abajo y a la izquierda':'hacia abajo y a la derecha'}}
+const K=.85,PM=50,AX=110,BY=235;
+const add=(p,q)=>[p[0]+q[0],p[1]+q[1]],sub=(p,q)=>[p[0]-q[0],p[1]-q[1]],mul=(p,k)=>[p[0]*k,p[1]*k],mix=(p,q,t)=>add(p,mul(sub(q,p),t));
+const cruz=(p,u,q,v)=>{const w=sub(q,p),k=u[0]*v[1]-u[1]*v[0];return add(p,mul(u,(w[0]*v[1]-w[1]*v[0])/k))};
+function geo(){const c=calc(),A=[AX,BY],B=[AX+D.d*PM,BY],v1=[c.f1x*K,c.f1y*K],v2=[-c.f2x*K,c.f2y*K],P0=CEL.matches?[330,350]:[610,110],P1=add(P0,v1),P2=add(P1,v2),O=add(P1,[110,-8]),
+ M=[A[0]-90/Math.sqrt(3),BY-90],N=cruz(M,sub(O,P1),B,[1,-1]),Q=cruz(M,sub(O,P0),N,sub(O,P2)),X=cruz(Q,sub(P2,P0),A,[1,0]);return{c,A,B,v1,v2,P0,P1,P2,O,M,N,Q,X,xg:(X[0]-AX)/PM}}
+const AZ='#1259b8',NA='#c2500a',VE='#1b7a45',IN='#1d2733',GR='#7b8794';
+const sub2=t=>t.replace(/_(\w+)/g,(m,b)=>`<tspan dy="5" font-size="12">${b}</tspan><tspan dy="-5">​</tspan>`);
+const lin=(p,q,c=IN,w=2,x='')=>`<path d="M${p}L${q}" stroke="${c}" stroke-width="${w}" fill="none" ${x}/>`,das='stroke-dasharray="6 5"';
+const tx=(x,y,t,c=IN,a='middle',b=0)=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${c};font-weight:${b?700:500}">${sub2(t)}</text>`;
+const pto=(p,c=IN)=>`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="${c}"/>`;
+function fle(p,q,c,w=3,t=1){q=mix(p,q,t);const v=sub(q,p),l=Math.hypot(...v);if(l<1)return'';const u=mul(v,1/l),h=Math.min(12,l*.6),b=sub(q,mul(u,h)),k=[-u[1]*h*.42,u[0]*h*.42];return lin(p,b,c,w)+`<path d="M${q}L${add(b,k)}L${sub(b,k)}Z" fill="${c}"/>`}
+function base(g,an){const{A,B,v1,v2}=g;return lin([A[0]-75,BY],[B[0]+80,BY],IN,2.5)+
+ `<path d="M${A[0]-28} ${BY}A28 28 0 0 1 ${A[0]-14} ${BY-24.2}M${B[0]+30} ${BY}A30 30 0 0 0 ${B[0]+21.2} ${BY-21.2}" fill="none" stroke="${GR}" stroke-width="1.5"/>`+
+ tx(an?Math.min(A[0]-31,A[0]-v1[0]-8):A[0]-31,BY-8,'60°',GR,'end')+tx(an?Math.max(B[0]+35,B[0]-v2[0]+8):B[0]+35,BY-8,'45°',GR,'start')+
+ fle(sub(A,v1),A,AZ)+fle(sub(B,v2),B,VE)+tx(A[0]+3,BY+21,'A',IN,'start')+tx(B[0]-3,BY+21,'B',IN,'end')}
+const cota=(g,x,t,c=GR,y=BY+65)=>lin([AX,y],[x,y],c,1.5)+lin([AX,y-6],[AX,y+6],c,1.5)+lin([x,y-6],[x,y+6],c,1.5)+(t[0]==='x'?tx(AX-10,y+5,t,c,'end'):tx((AX+x)/2,y+20,t,c));
+function rtaViga(g,t){const u=sub(g.P2,g.P0);return fle(g.X,add(g.X,u),NA,4,t)+pto(g.X,NA)+(t>.9?tx(g.X[0]+u[0]+12,g.X[1]+u[1]-4,'R',NA,'start',1):'')}
+function dibA(p,t,fin){const g=geo(),{A,B,v1,v2,c}=g,w=k=>p>k?1:p===k?t:0;let o=base(g,1)+tx(A[0]-v1[0]-6,BY-v1[1]-9,'F_1',AZ,'middle',1)+tx(B[0]-v2[0]+6,BY-v2[1]-9,'F_2',VE,'middle',1);
+ const a=sub(A,v1),b=sub(B,v2),pa=[a[0],BY],pb=[b[0],BY];
+ if(w(1))o+=fle(a,pa,AZ,2,w(1))+tx(a[0]-7,BY-v1[1]*.62,'F_1y',AZ,'end');
+ if(w(2))o+=fle(pa,A,AZ,2,w(2))+tx((pa[0]+A[0])/2-4,BY+21,'F_1x',AZ);
+ if(w(3))o+=fle(b,pb,VE,2,w(3))+fle(pb,B,VE,2,w(3))+tx(b[0]+7,BY-v2[1]*.62,'F_2y',VE,'start')+tx((pb[0]+B[0])/2+8,BY+21,'F_2x',VE);
+ if(p<8)o+=cota(g,B[0],`d = ${n(D.d)} m`,GR,CEL.matches?BY-165:BY+65);
+ else o+=cota(g,B[0],`d = ${n(D.d)} m`,GR,BY-150)+cota(g,g.X[0],`x = ${n(c.x,2)} m`,NA)+rtaViga(g,t);
+ o+=`<g transform="translate(${CEL.matches?(p<=3?'-280 165':'-280 240'):'0 0'})">`;
+ if(p<=3){const dos=p===3,h=170,X=h*(dos?s45:c60),Y=h*(dos?s45:s60),col=dos?VE:AZ,i=dos?'2':'1',f=[dos?590:700,290],q=[dos?f[0]+X:f[0]-X,290],top=[q[0],290-Y];
+  o+=tx(660,CEL.matches?118:70,`Triángulo de F_${i}`,IN,'middle',1)+fle(top,f,col,3)+fle(top,q,col,p===2?2:4,p===2?1:t)+fle(q,f,col,p===1?2:4,p===1?1:t);
+  const z=dos?-1:1;o+=tx(q[0]-8*z,290-Y/2,`F_${i}y`,col,dos?'start':'end',p!==2)+tx((q[0]+f[0])/2,312,`F_${i}x`,col,'middle',p!==1)+tx((top[0]+f[0])/2+10*z,290-Y/2-8,`F_${i}`,col,dos?'end':'start',1)+tx(f[0]-30*z,280,dos?'45°':'60°',GR)+tx(660,345,'vertical = cateto opuesto',GR)+tx(660,368,'horizontal = cateto adyacente',GR)}
+ else{const P=[670,110],Z=CEL.matches?.85:1.1,r=[c.X*Z,-c.Y*Z],q=add(P,[r[0],0]),e=add(P,r),iz=c.X<0;
+  o+=tx(660,50,'Composición de R',IN,'middle',1)+pto(P)+fle(P,q,IN,3,w(4))+tx((P[0]+q[0])/2,98,'R_x',IN);
+  if(w(5))o+=fle(q,e,IN,3,w(5))+tx(q[0]+(iz?-9:9),(q[1]+e[1])/2,'R_y',IN,iz?'end':'start');
+  if(w(6))o+=fle(P,e,NA,4,w(6))+tx((P[0]+e[0])/2+(iz?12:-12),(P[1]+e[1])/2+10,'R',NA,iz?'start':'end',1);
+  if(w(7))o+=tx(660,e[1]+30,`α = ${n(c.al)}° con la horizontal`,NA)}
+ return o+'</g>'}
+function dibG(p,t){const g=geo(),{A,B,v1,v2,P0,P1,P2,O,M,N,Q}=g,w=k=>p>k?1:p===k?t:0;
+ let o='';const u1=mul(v1,1/Math.hypot(...v1)),u2=mul(v2,1/Math.hypot(...v2));
+ if(p>=5)o+=lin(sub(M,mul(u1,30)),A,AZ,1.3,das);if(p>=6)o+=lin(sub(N,mul(u2,30)),B,VE,1.3,das);
+ o+=base(g)+tx(A[0]-v1[0]/2+9,BY-v1[1]/2+3,'F_1',AZ,'start',1)+tx(B[0]-v2[0]-14,BY-v2[1]+2,'F_2',VE,'end',1)+(CEL.matches?tx(385,315,'Polígono de fuerzas',IN,'middle',1):tx(660,40,'Polígono de fuerzas',IN,'middle',1));
+ if(p<9)o+=cota(g,B[0],`d = ${n(D.d)} m`,GR,CEL.matches?BY-165:BY+65);
+ {const k=w(1),f=mix(sub(A,v1),P0,k);o+=fle(f,add(f,v1),AZ)+pto(P0)+(k>.9?tx((P0[0]+P1[0])/2+9,(P0[1]+P1[1])/2+12,'F_1',AZ,'start',1):'')}
+ if(w(2)){const k=w(2),f=mix(sub(B,v2),P1,k);o+=fle(f,add(f,v2),VE)+(k>.9?tx((P1[0]+P2[0])/2+10,(P1[1]+P2[1])/2+1,'F_2',VE,'start',1):'')}
+ if(w(3))o+=fle(P0,P2,NA,4,w(3))+tx((P0[0]+P2[0])/2-10,(P0[1]+P2[1])/2,'R',NA,'end',1);
+ if(w(4)){const k=w(4);[[P0,'I',-9],[P1,'II',-6],[P2,'III',20]].forEach(([q,l,dy])=>{const f=mix(q,O,.64);o+=lin(O,mix(O,q,k),IN,1.8)+tx(f[0],f[1]+dy,l)});o+=pto(O)+tx(O[0]+9,O[1]+5,'O',IN,'start',1)}
+ const ray=(q,a,b,k)=>lin(mix(q,a,k),mix(O,b,k),k<1?NA:IN,k<1?3.5:2);
+ const dI=sub(O,P0),dIII=sub(O,P2),uu=v=>mul(v,1/Math.hypot(...v)),lab=(a,b,f,l,dy)=>{const z=mix(a,b,f);return tx(z[0],z[1]+dy,l)};
+ if(w(5)){const a=sub(M,mul(uu(dI),45)),b=add(Q,mul(uu(dI),25));o+=ray(P0,a,b,w(5))+pto(M)+(w(5)===1?lab(M,Q,.3,'I',-8):'')+tx(M[0]-9,M[1]+18,'M',IN,'end')}
+ if(w(6)){o+=ray(P1,M,N,w(6));if(w(6)===1)o+=lab(M,N,.5,'II',-8)+pto(N)+tx(N[0]+11,N[1]+8,'N',IN,'start')}
+ if(w(7)){const a=sub(Q,mul(uu(dIII),25)),b=add(N,mul(uu(dIII),30));o+=ray(P2,a,b,w(7))+(w(7)===1?lab(Q,N,.45,'III',-9):'')}
+ if(w(8))o+=`<circle cx="${Q[0]}" cy="${Q[1]}" r="${6+14*(1-w(8))}" fill="${NA}" fill-opacity="${w(8)}"/>`+tx(Q[0]+12,Q[1]-10,'K',NA,'start',1);
+ if(w(9)){const u=uu(sub(P2,P0));o+=lin(sub(Q,mul(u,120)),add(g.X,mul(u,10)),NA,1.5,das)+cota(g,g.X[0],`x = ${n(g.xg,2)} m`,NA)+rtaViga(g,w(9))}
+ return o}
+const EJ=[
+{tab:'1. Por componentes',tit:'Resultante por componentes (método analítico)',dib:dibA,
+ en:'Dos fuerzas aplicadas en A y B, separadas una distancia d. F<sub>1</sub> forma 60° con la horizontal y empuja hacia abajo y a la derecha. F<sub>2</sub> forma 45° y empuja hacia abajo y a la izquierda. Signos positivos hacia la derecha y hacia arriba.',
+ st:c=>[
+ {t:'Componente vertical de F<sub>1</sub>',f:`sen 60° = ${fr(F1y,F1)} → ${F1y} = ${F1} · sen 60° = ${n(D.F1)} · 0,866 = ${R(n(c.f1y)+' N')}`,d:`El seno es cateto opuesto sobre hipotenusa. ${F1} módulo de la fuerza [N], ${F1y} componente vertical [N].`},
+ {t:'Componente horizontal de F<sub>1</sub>',f:`cos 60° = ${fr(F1x,F1)} → ${F1x} = ${F1} · cos 60° = ${n(D.F1)} · 0,5 = ${R(n(c.f1x)+' N')}`,d:`El coseno es cateto adyacente sobre hipotenusa. ${F1x} componente horizontal [N].`},
+ {t:'Componentes de F<sub>2</sub>',f:`${F2y} = ${F2} · sen 45° = ${n(D.F2)} · 0,707 = ${R(n(c.f2y)+' N')}<br>${F2x} = ${F2} · cos 45° = ${n(D.F2)} · 0,707 = ${R(n(c.f2x)+' N')}`,d:`Con 45° ambas componentes son iguales. ${F2} módulo de la fuerza [N], ${F2x} y ${F2y} componentes horizontal y vertical [N].`},
+ {t:'Suma horizontal',f:`${Rx} = ${F1x} − ${F2x} = ${n(c.f1x)} − ${n(c.f2x)} = ${R(n(c.X)+' N')}`,d:`${F1x} va hacia la derecha (+) y ${F2x} hacia la izquierda (−). ${Rx} componente horizontal de la resultante [N].`},
+ {t:'Suma vertical',f:`${Ry} = −${F1y} − ${F2y} = −${n(c.f1y)} − ${n(c.f2y)} = ${R(n(c.Y)+' N')}`,d:`Ambas van hacia abajo, por eso son negativas. ${Ry} componente vertical de la resultante [N].`},
+ {t:'Módulo de la resultante',f:`R = √(${Rx}² + ${Ry}²) = √((${n(c.X)})² + (${n(c.Y)})²) = ${R(n(c.R)+' N')}`,d:`Pitágoras con las dos componentes. R módulo de la resultante [N].`},
+ {t:'Dirección de la resultante',f:Math.abs(c.X)<.05?`${Rx} = 0 → α = ${R('90°')}`:`α = arctg ${fr(`|${Ry}|`,`|${Rx}|`)} = arctg ${fr(n(-c.Y),n(Math.abs(c.X)))} = ${R(n(c.al)+'°')}`,d:`α ángulo de R con la horizontal [°]. R apunta ${c.lado}.`},
+ {t:'Posición de la resultante',f:`|${Ry}| · x = ${F2y} · d → x = ${fr(`${F2y} · d`,`${F1y} + ${F2y}`)} = ${fr(`${n(c.f2y)} · ${n(D.d)}`,n(-c.Y))} = ${R(n(c.x,2)+' m')}`,d:`Momentos respecto de A, donde ${F1} no produce momento. x distancia desde A hasta donde R corta la recta AB [m], d distancia entre A y B [m].`}]},
+{tab:'2. Polígono funicular',tit:'Resultante con el polígono funicular (método gráfico)',dib:dibG,
+ en:'Las mismas dos fuerzas, resueltas dibujando a escala. El polígono de fuerzas da el módulo y la dirección de R. El polígono funicular da el lugar por donde pasa.',
+ st:(c,g)=>[
+ {t:'Trasladar F<sub>1</sub> al polígono de fuerzas',f:'Se elige una escala y se dibuja F<sub>1</sub> con su módulo y sus 60°.',d:`Escala de fuerzas [N/cm], ${F1} módulo de la fuerza [N]. La flecha se mueve sin girar.`},
+ {t:'Dibujar F<sub>2</sub> a continuación',f:'El origen de F<sub>2</sub> va en la punta de F<sub>1</sub>.',d:`${F2} módulo de la fuerza [N], con sus 45° y la misma escala.`},
+ {t:'Cerrar el polígono con R',f:`R va del origen de ${F1} a la punta de ${F2} → R = ${R(n(c.R)+' N')}`,d:`R módulo de la resultante [N]. Se mide la longitud y se multiplica por la escala.`},
+ {t:'Elegir el polo O y trazar los rayos',f:'I al origen de F<sub>1</sub>, II a la unión, III a la punta de F<sub>2</sub>.',d:'O es un punto cualquiera fuera de la recta de R. Si se cambia de lugar, el resultado es el mismo.'},
+ {t:'Paralela al rayo I',f:'Corta a la recta de acción de F<sub>1</sub> en M.',d:'M es un punto cualquiera de esa recta. El rayo se traslada sin girar.'},
+ {t:'Paralela al rayo II',f:'Sale de M y corta a la recta de acción de F<sub>2</sub> en N.',d:`El rayo II es el que comparten ${F1} y ${F2}, por eso une las dos rectas de acción.`},
+ {t:'Paralela al rayo III',f:'Pasa por N y se prolonga hacia la izquierda.',d:'Es el último lado del polígono funicular.'},
+ {t:'Cruce de los lados I y III',f:`El punto ${R('K')} pertenece a la recta de acción de R.`,d:'Los lados extremos, primero y último, siempre se cortan sobre la resultante.'},
+ {t:'Ubicar R',f:`Por K se traza la paralela a R → x = ${R(n(g.xg,2)+' m')}`,d:`x distancia desde A hasta donde R corta la recta AB [m]. Coincide con el método por componentes, que da ${n(c.x,2)} m.`}]}];
+const html=e=>`<h2>${e.tit}</h2>${CEL.matches&&!PNG?`<details class="enun"><summary>Ver enunciado</summary>${e.en}</details>`:`<p class="enun">${e.en}</p>`}<div class="grid"><div class="card"><svg class="fig" viewBox="${CEL.matches?'0 50 520 555':'0 0 810 450'}" role="img" aria-label="${e.tit}"></svg>
+ <div class="dat"><p>Valores de ejemplo, el enunciado solo da los ángulos.</p>${[['F1','F<sub>1</sub>','N',40,150,5],['F2','F<sub>2</sub>','N',40,150,5],['d','d','m',2,5,.5]].map(([k,l,u,a,b,s])=>`<label>${l} = <b data-v="${k}"></b> ${u}<input type="range" data-d="${k}" min="${a}" max="${b}" step="${s}" value="${D[k]}"></label>`).join('')}</div></div>
+ <div class="card"><div class="ctl"><button class="prev">Anterior</button><button class="play">Reproducir</button><button class="next">Siguiente</button><span class="cnt"></span></div><ol></ol></div></div>`;
+let ej=0,paso=1,timer=null,raf=0;
+function fig(el,e,p,t){const f=el.querySelector('.fig');if(CEL.matches){const y=-calc().Y*K;f.setAttribute('viewBox',`0 50 520 ${Math.round(e.dib===dibG?y+322:Math.max(495,y+342))}`)}f.innerHTML=e.dib(p,t)}
+function txt(el,e,p,todo){const s=e.st(calc(),geo());el.querySelector('ol').innerHTML=s.slice(0,p).map((s,i)=>`<li class="${!todo&&i===p-1?'act':''}"><div class="t">${i+1}. ${s.t}</div><div class="f">${s.f}</div><div class="d">${s.d}</div></li>`).join('');
+ el.querySelectorAll('[data-v]').forEach(b=>b.textContent=n(D[b.dataset.v]));el.querySelector('.cnt').textContent=`Paso ${p} de ${s.length}`;el.querySelector('.prev').disabled=p===1;el.querySelector('.next').disabled=p===s.length;el.querySelector('.play').textContent=timer?'Pausar':p===s.length?'Repetir':'Reproducir'}
+const tot=e=>e.st(calc(),geo()).length,cab='<h1>Resultante de dos fuerzas en el plano</h1>';
+if(PNG){m.style.maxWidth='1760px';m.innerHTML=`<div class="top">${cab}</div>`;EJ.filter((e,i)=>!SOLO||i===+SOLO[1]).forEach(e=>{const s=document.createElement('section');s.className='print';s.innerHTML=html(e);m.append(s);txt(s,e,tot(e),true);fig(s,e,tot(e),1)})}
+else{m.innerHTML=`<div class="top">${cab}<div class="tabs">${EJ.map((e,i)=>`<button data-i="${i}">${e.tab}</button>`).join('')}</div></div><section></section>`;
+ const el=m.querySelector('section'),parar=()=>{clearInterval(timer);timer=null};
+ const anim=()=>{cancelAnimationFrame(raf);const e=EJ[ej],p=paso;if(quieto)return fig(el,e,p,1);let t0;fig(el,e,p,.001);raf=requestAnimationFrame(function f(t){t0??=t;const k=Math.min(1,(t-t0)/1600);fig(el,e,p,k<1?Math.max(.001,k*k*(3-2*k)):1);if(k<1)raf=requestAnimationFrame(f)})};
+ const ir=p=>{const N=tot(EJ[ej]);paso=Math.max(1,Math.min(N,p));if(paso===N)parar();txt(el,EJ[ej],paso);anim();if(paso>1&&!CEL.matches)el.querySelector('li.act').scrollIntoView({block:'nearest',behavior:quieto?'auto':'smooth'})};
+ const abrir=(i,p=1)=>{parar();ej=i;el.innerHTML=html(EJ[i]);m.querySelectorAll('.tabs button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  el.querySelector('.prev').onclick=()=>{parar();ir(paso-1)};el.querySelector('.next').onclick=()=>{parar();ir(paso+1)};
+  el.querySelector('.play').onclick=()=>{if(timer){parar();return txt(el,EJ[ej],paso)}const de=paso===tot(EJ[ej])?1:paso;timer=setInterval(()=>ir(paso+1),5500);ir(de)};
+  el.querySelectorAll('[data-d]').forEach(r=>r.oninput=()=>{parar();cancelAnimationFrame(raf);D[r.dataset.d]=+r.value;txt(el,EJ[ej],paso);fig(el,EJ[ej],paso,1)});ir(p)};
+ CEL.addEventListener('change',()=>abrir(ej,paso));
+ m.querySelector('.tabs').onclick=ev=>{if(ev.target.dataset.i)abrir(+ev.target.dataset.i)};
+ addEventListener('keydown',ev=>{if(ev.target.type==='range')return;if(ev.key==='ArrowRight'){parar();ir(paso+1)}if(ev.key==='ArrowLeft'){parar();ir(paso-1)}});abrir(0)}
+</script></body></html>
