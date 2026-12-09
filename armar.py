@@ -1,7 +1,7 @@
 import os
 aca = os.path.dirname(os.path.abspath(__file__))
 docs = os.path.dirname(aca)
-NOMBRE = 'Estudio Benjamín 5to año'
+NOMBRE = 'Estudiación Benjamín 5to año 2026'
 paginas = {
     'mediciones/temas_diciembre.html': ('temas', '../laboratorio/'),
     'mediciones/ampliacion_alcance.html': ('mediciones', '../laboratorio/'),
