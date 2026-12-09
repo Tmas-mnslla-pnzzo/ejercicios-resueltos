@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mediciones eléctricas, temas de diciembre | Estudio Benjamín 5to año</title>
+<style>
+:root{--ink:#1d2733;--mut:#5d6b7a;--line:#d5dce3;--bg:#f4f6f8;--az:#1259b8;--na:#c2500a;--naf:#fff1e6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,"Noto Sans","Segoe UI",sans-serif}
+main{max-width:1240px;margin:auto;padding:14px 20px 24px}h1{font-size:22px;margin:0 0 10px}h2{font-size:19px;margin:0 0 6px}h3{font-size:17px;margin:16px 0 4px}
+button{font:inherit;color:var(--ink);background:#fff;border:1px solid #aab5c0;border-radius:6px;padding:6px 13px;min-height:40px;cursor:pointer}
+button:hover{border-color:var(--az)}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #8db8f0;outline-offset:2px}
+button[aria-pressed=true],.play{background:var(--az);border-color:var(--az);color:#fff}button:disabled{opacity:.4;cursor:default}
+.tabs,.modo,.esc{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.esc{margin:0 0 6px}.esc button{font-size:14px;padding:4px 10px;min-height:36px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}.izq{position:sticky;top:8px}
+svg{display:block;width:100%;max-width:520px;height:auto;margin:auto}svg text{font-size:15px;fill:var(--ink)}
+.w{fill:none;stroke:var(--ink);stroke-width:2}.c{fill:#fff;stroke:var(--ink);stroke-width:2}.on .c{stroke:var(--na);stroke-width:3.5;fill:var(--naf)}
+svg text.q{fill:var(--mut)}svg text.ok{fill:var(--az);font-weight:600}svg text.on,svg .on text{fill:var(--na);font-weight:700}
+.dot{fill:#e0a100}.dot.v{fill:var(--na)}
+.pan{border-top:1px solid var(--line);margin-top:8px;padding-top:8px;font-variant-numeric:tabular-nums}.pan label{display:block}.pan input{width:100%;height:30px;accent-color:var(--az)}
+.out{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:14px}.out b{display:block;font-size:17px;color:var(--az)}
+.teo p{margin:0 0 10px;max-width:70ch}.enun{color:var(--mut);margin:0 0 10px;max-width:75ch}
+.ctl{display:flex;gap:8px;align-items:center;position:sticky;top:0;background:#fff;padding:6px 0;z-index:1}
+ol{list-style:none;margin:4px 0 0;padding:0}li{border-top:1px solid var(--line);padding:8px;scroll-margin:64px 0 12px}
+li.act{background:var(--naf);border-radius:6px;animation:in .4s ease-out}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.t{font-weight:600}.act .t{color:var(--na)}.f{font-size:17px;line-height:1.55;margin-top:2px}.d{display:none;color:var(--mut);font-size:15px;margin-top:3px}.act .d,.print .d{display:block}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;font-size:15px;margin:2px 3px}.fr>span:first-child{border-bottom:1.5px solid;padding:0 4px}
+.r{white-space:nowrap;color:var(--az);font-weight:700}sub{font-size:.72em;line-height:0}
+.print .card{margin-bottom:10px}.print .izq{position:static}.print h3{margin:4px 0}
+@media(prefers-reduced-motion:reduce){li.act{animation:none}}
+@media(max-width:850px){main{max-width:560px;padding:10px 12px 90px}h1{font-size:17px;margin-bottom:8px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.tabs button{font-size:12px;line-height:1.2;padding:4px 1px;min-height:46px}.tabs i{display:block}
+.modo{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}.modo button{min-height:42px}
+.grid{display:block}.izq{position:static;padding:8px;margin-bottom:10px}.esc{flex-wrap:nowrap}.esc button{flex:1;font-size:13px;padding:2px 4px}
+.ej{border:0;background:none;padding:0}.ej li:not(.act){display:none}.ej li.act{padding:10px 12px}
+.ctl{position:fixed;left:0;right:0;top:auto;bottom:0;border-top:1px solid var(--line);padding:6px 12px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:3px 8px}.ctl button{min-height:44px;padding:4px}.cnt{grid-column:1/-1;grid-row:1;text-align:center;font-size:13px;line-height:1.1;color:var(--mut)}
+main.enej h1,main.enej h2{display:none}main.enej .grid{display:flex;flex-direction:column;align-items:stretch;gap:8px}main.enej .izq{display:contents}main.enej .grid>details{order:0;margin:0;font-size:15px}main.enej .esc{order:1;margin:0}main.enej .esc:empty{display:none}main.enej svg{order:2;background:#fff;border-radius:8px;max-height:340px;flex:none}main.enej .der{order:3}main.enej .pan{order:4;margin:0}main.enej ol{margin:0}
+.print{margin-bottom:0}main.pr{padding-bottom:12px}}
+i{font-style:normal}
+</style></head><body><style>.volver{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 12px 0;font-size:14px;color:#5d6b7a}.volver a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px 0 4px;color:#1259b8;font-weight:600;font-size:16px;text-decoration:none}.volver a:hover{text-decoration:underline}.volver a:focus-visible{outline:3px solid #8db8f0;border-radius:6px}</style>
+<div class="volver"><a href="../"><svg viewBox="0 0 24 24" style="width:24px;height:24px;margin:0;flex:none;background:none" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Volver</a><span>Estudio Benjamín 5to año</span></div>
+<main id="m"></main>
+<script>
+const SOLO=/^#cel(\d)$/.exec(location.hash),CEL=matchMedia('(max-width:850px)'),quieto=!!SOLO||matchMedia('(prefers-reduced-motion: reduce)').matches,m=document.getElementById('m');
+const n=(x,k=2)=>(Math.abs(x)<.5*10**-k?0:x).toLocaleString('es-AR',{maximumFractionDigits:k,useGrouping:false}).replace('-','−');
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`,R=x=>`<span class="r">${x}</span>`;
+const H=t=>t.replace(/([A-Za-zΔε])_(\w+)/g,'$1<sub>$2</sub>');
+const sv=t=>t.replace(/_(\w+)/g,(_,b)=>`<tspan dy="4" font-size="11">${b}</tspan><tspan dy="-4">​</tspan>`);
+const W=d=>`<path class="w" d="${d}"/>`,nodo=(...p)=>p.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#1d2733"/>`).join(''),T=(x,y,t,a='middle',s='')=>`<text x="${x}" y="${y}" text-anchor="${a}" style="${s}">${sv(t)}</text>`;
+const bat=(x,y)=>`<rect x="${x-6}" y="${y-7}" width="12" height="14" fill="#fff"/>${W(`M${x-18} ${y-7}h36`)}<path class="w" style="stroke-width:5" d="M${x-9} ${y+7}h18"/>${T(x-14,y-14,'+')}`;
+const bath=(x,y)=>`<rect x="${x-7}" y="${y-6}" width="14" height="12" fill="#fff"/>${W(`M${x-7} ${y-16}v32`)}<path class="w" style="stroke-width:5" d="M${x+7} ${y-8}v16"/>${T(x-18,y-8,'+')}`;
+const ca=(x,y)=>`<g data-k="u1"><circle class="c" cx="${x}" cy="${y}" r="20"/>${W(`M${x-11} ${y}q5.500 -13 11 0t11 0`)}</g>`;
+const res=(k,x,y,h,a=0)=>`<g data-k="${k}"><rect class="c" ${h?`x="${x-28}" y="${y-11}" width="56" height="22"`:`x="${x-11}" y="${y-28}" width="22" height="56"`} transform="rotate(${a} ${x} ${y})"/></g>`;
+const ins=(k,x,y,l)=>`<g data-k="${k}" data-top><circle class="c" cx="${x}" cy="${y}" r="22"/>${T(x,y+6,l,'middle','font-size:18px;font-weight:700')}</g>`;
+const bob=(x,a,b,izq,q=6)=>{const h=(b-a)/q;let d=`M${x} ${a}`;for(let i=0;i<q;i++)d+=`a${h/2} ${h/2} 0 0 ${izq?0:1} 0 ${h}`;return W(d)};
+const fle=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1),p=s=>`${x2-9*Math.cos(a+s)} ${y2-9*Math.sin(a+s)}`;return `<path d="M${x1} ${y1}L${x2} ${y2}M${p(.45)}L${x2} ${y2}L${p(-.45)}" fill="none" stroke="#c2500a" stroke-width="2.2"/>`};
+const onda=(U,rec)=>{const k=42/30,A=U*k,y0=rec?362:340;let d='';for(let i=0;i<=160;i++){const s=Math.sin(i/160*4*Math.PI);d+=`${i?'L':'M'}${50+i*1.9} ${y0-A*(rec?Math.abs(s)*1.35:s)}`}const f=rec?1.35:1,um=2/Math.PI,ue=Math.SQRT1_2;
+ return `<path d="M50 ${y0}H365M50 ${y0-58}V${rec?y0+4:y0+46}" stroke="#7b8794" fill="none"/><path d="${d}" fill="none" stroke="#1259b8" stroke-width="2.5"/>${rec?`<path d="M50 ${y0-A*f*um}H354" stroke="#c2500a" stroke-width="2" stroke-dasharray="6 4"/>`+T(46,y0-A*f*um+5,'U_m','end','fill:#c2500a'):`<path d="M50 ${y0-A}H98" stroke="#c2500a" stroke-width="2" stroke-dasharray="6 4"/>`+T(46,y0-A+5,'U_p','end','fill:#c2500a')}${T(380,y0+5,'t')}<circle class="mk" r="5.500" fill="#c2500a" data-a="${A*f}" data-y="${y0}" data-r="${rec?1:0}" cx="50" cy="${y0}"/>`};
+const ray=(x,y)=>fle(x-34,y+20,x+34,y-20);
+const rot=35.54;
+const p2=(x=>({r2:x,r1:150-x,par:x*50/(x+50)})),potU=x=>{const q=p2(x);return 100*q.par/(q.r1+q.par)},potI=x=>{const q=p2(x);return 100/(q.r1+q.par)},cy=x=>235-160*x/150,cyA=x=>245-185*x/440;
+const ucd=x=>9*(x/(100+x)-500/700);
+const tec={lo:10,hi:200,st:5,x0:100,xl:x=>`Resistencia real R_X = ${n(x)} Ω`,out:x=>[['Error conexión corta','−'+n(x/(x+2000)*100)+' %'],['Error conexión larga','+'+n(2/x*100)+' %'],['Conviene',x>Math.sqrt(4000)?'la larga':'la corta']]};
+const TM=[
+{tab:'Patrones',tit:'Patrones de medida',
+ teo:[`Medir es comparar. Un <b>patrón</b> es el objeto o aparato que materializa una unidad con un valor muy bien conocido, y sirve de referencia para saber cuánto se equivoca un instrumento común.`,
+ `Los patrones se ordenan por exactitud. Los <b>primarios</b> son los de mayor exactitud y los conservan los institutos nacionales (en Argentina, el INTI). Con ellos se calibran los <b>secundarios</b>, que usan los laboratorios de calibración, y con estos los <b>de trabajo</b>, que se usan a diario para controlar instrumentos.`,
+ `En electricidad los más comunes son la <b>resistencia patrón</b>, la <b>pila patrón</b> Weston (1,0183 V a 20 °C) y los capacitores e inductores patrón. La resistencia patrón se fabrica con manganina, una aleación que casi no cambia con la temperatura, y tiene cuatro bornes, dos para la corriente y dos para medir la tensión sin sumar la caída en los contactos.`,
+ `Un buen patrón es exacto, estable en el tiempo y poco sensible a la temperatura. Comparar un instrumento con un patrón se llama <b>contraste</b>. De esa comparación salen el error absoluto, el error relativo y la <b>clase</b>, que es el error máximo admitido, en porcentaje del alcance.`],
+ en:'Se contrasta un amperímetro de 5 A de alcance con una resistencia patrón de 0,1 Ω conectada en serie. El voltímetro patrón indica 0,25 V sobre la resistencia y el amperímetro en ensayo marca 2,54 A. Se buscan la corriente real, los errores, la corrección y la clase que cumple en ese punto.',
+ sc:[{vb:'0 8 400 280',lo:2.4,hi:2.6,st:.01,x0:2.54,xl:x=>`Lectura del amperímetro I_m = ${n(x)} A`,out:x=>[['Error absoluto',n(x-2.5)+' A'],['Error relativo',n((x-2.5)/2.5*100)+' %'],['Error reducido',n((x-2.5)/5*100)+' %']],
+  svg:()=>W('M40 60H260V250H40Z M260 95H320V235H260')+bat(40,165)+ins('a',130,60,'A')+res('rp',260,165)+ins('v',320,165,'V')+res('re',150,250,1)+ray(150,250)+nodo([260,95],[260,235])+T(130,102,'en ensayo')+T(150,284,'reóstato'),
+  lab:[['a',130,28,x=>`I_m = ${n(x)} A`],['rp',240,185,'R_P = 0,1 Ω',0,0,'end'],['ir',240,145,'I_r = ?','I_r = 2,5 A',1,'end'],['v',348,160,'U_P =|0,25 V']],
+  flow:()=>[{d:'M40 165V60H260V250H40V165',n:16,v:60,r:4}]}],
+ st:[
+ {t:'Corriente real con el patrón',f:`I_r = ${fr('U_P','R_P')} = ${fr('0,25 V','0,1 Ω')} = ${R('2,5 A')}`,d:'La corriente que pasa por la resistencia patrón es la misma del amperímetro, ya que están en serie. I_r corriente real [A], U_P tensión en el patrón [V], R_P resistencia patrón [Ω].',h:['rp','v','ir']},
+ {t:'Error absoluto',f:`E_a = I_m − I_r = 2,54 A − 2,5 A = ${R('0,04 A')}`,d:'Positivo significa que el instrumento marca de más. E_a error absoluto [A], I_m corriente que marca el amperímetro [A].',h:['a','ir']},
+ {t:'Corrección',f:`C = −E_a = ${R('−0,04 A')}`,d:'C corrección [A]. Es lo que se le suma a la lectura para llegar al valor real, 2,54 − 0,04 = 2,5 A.',h:['a']},
+ {t:'Error relativo',f:`e_r = ${fr('E_a','I_r')} · 100 = ${fr('0,04 A','2,5 A')} · 100 = ${R('1,6 %')}`,d:'Compara el error con lo que se está midiendo. e_r error relativo [%].',h:['a','ir']},
+ {t:'Error reducido al alcance',f:`e_n = ${fr('E_a','A_l')} · 100 = ${fr('0,04 A','5 A')} · 100 = ${R('0,8 %')}`,d:'Compara el error con el alcance, que es como se define la clase. e_n error reducido [%], A_l alcance del amperímetro [A].',h:['a']},
+ {t:'Clase que cumple en este punto',f:`0,5 < 0,8 ≤ 1 → ${R('clase 1')}`,d:'Las clases usuales son 0,1 – 0,2 – 0,5 – 1 – 1,5 – 2,5 – 5 y se toma la inmediata superior. Para asegurar la clase hay que repetir el contraste en toda la escala.',h:['a']}]},
+{tab:'Circuito',tit:'Circuito de medición, características y datos a tener en cuenta',
+ teo:[`Un <b>circuito de medición</b> reúne la fuente, los elementos de maniobra y protección (llave y fusible), los instrumentos y la carga que se quiere estudiar. El <b>amperímetro</b> va en serie y debe tener resistencia muy baja. El <b>voltímetro</b> va en paralelo y debe tener resistencia muy alta. Así modifican lo menos posible al circuito.`,
+ `Antes de conectar hay que conocer la tensión de la fuente, si es continua o alterna, la potencia o la resistencia de la carga y la corriente máxima esperada. Con esos datos se eligen el alcance de cada instrumento, el fusible y la sección de los cables.`,
+ `De cada instrumento interesan el <b>alcance</b> (máximo que puede medir), el número de divisiones, la <b>clase</b>, la resistencia interna, el tipo de corriente y la posición de uso, datos que figuran en el cuadrante.`,
+ `El error máximo en unidades es el mismo en toda la escala, por lo que pesa más cuando la aguja se mueve poco. Por eso se elige el alcance para que la lectura caiga en el <b>último tercio</b> de la escala. Si no se sabe cuánto se va a medir, se empieza por el alcance más grande.`],
+ en:'Una carga resistiva de 480 W se alimenta con 200 V de corriente continua. Hay amperímetros de 1 A, 3 A y 10 A con 30 divisiones, y voltímetros de 100 V, 250 V y 500 V con 50 divisiones, todos de clase 1. Se busca qué instrumentos usar, cuántas divisiones marcan y el error máximo de la medición.',
+ sc:[{vb:'0 8 410 260',lo:.3,hi:3,st:.1,x0:2.4,xl:x=>`Corriente medida I = ${n(x)} A (alcance 3 A)`,out:x=>[['Aguja',n(x/.1)+' div'],['Error máximo','±0,03 A'],['Error relativo','±'+n(3/x)+' %']],
+  svg:()=>W('M40 60H340V240H40Z M255 60V240')+bat(40,150)+`<g data-k="fu"><rect class="c" x="72" y="53" width="36" height="14"/>${W('M72 60h36')}</g>`+ins('a',180,60,'A')+ins('v',255,150,'V')+res('p',340,150)+nodo([255,60],[255,240])+T(90,42,'fusible'),
+  lab:[['u',64,195,'U = 200 V'],['i',180,28,'I = ?',x=>`I = ${n(x)} A`,1,'middle'],['a',180,102,'alcance ?','alcance 3 A',2,'middle'],['v',226,155,'alcance ?','alcance 250 V',3,'end'],['p',357,145,'P =|480 W']],
+  flow:()=>[{d:'M40 150V60H340V240H40V150',n:20,v:60,r:4},{d:'M255 60V240',n:2,v:20,r:2.800,c:'v'}]}],
+ st:[
+ {t:'Corriente esperada',f:`I = ${fr('P','U')} = ${fr('480 W','200 V')} = ${R('2,4 A')}`,d:'I corriente de la carga [A], P potencia [W], U tensión [V].',h:['p','u','i']},
+ {t:'Elección del amperímetro',f:`${fr('2,4 A','3 A')} · 100 = 80 % → ${R('alcance 3 A')}`,d:'El de 1 A se dañaría y en el de 10 A la aguja llegaría solo al 24 %. Con 3 A queda en el último tercio.',h:['a']},
+ {t:'Elección del voltímetro',f:`${fr('200 V','250 V')} · 100 = 80 % → ${R('alcance 250 V')}`,d:'El de 100 V no alcanza y en el de 500 V la aguja llegaría solo al 40 %.',h:['v']},
+ {t:'Constantes de escala',f:`C_A = ${fr('3 A','30 div')} = ${R('0,1 A/div')}<br>C_V = ${fr('250 V','50 div')} = ${R('5 V/div')}`,d:'Constante = alcance / número de divisiones. C_A del amperímetro [A/div], C_V del voltímetro [V/div].',h:['a','v']},
+ {t:'Divisiones que marca cada aguja',f:`div_A = ${fr('2,4','0,1')} = ${R('24 div')} &nbsp; div_V = ${fr('200','5')} = ${R('40 div')}`.replace(/div_(\w)/g,'div<sub>$1</sub>'),d:'Divisiones = valor medido / constante de escala [div].',h:['a','v']},
+ {t:'Error absoluto máximo',f:`ΔI = ${fr('c · A_l','100')} = ${fr('1 · 3 A','100')} = ${R('0,03 A')}<br>ΔU = ${fr('1 · 250 V','100')} = ${R('2,5 V')}`,d:'ΔI y ΔU errores absolutos máximos [A] y [V], c clase del instrumento [%], A_l alcance [A o V].',h:['a','v']},
+ {t:'Error relativo de cada lectura',f:`e_I = ${fr('0,03','2,4')} · 100 = ${R('1,25 %')} &nbsp; e_U = ${fr('2,5','200')} · 100 = ${R('1,25 %')}`,d:'e_I y e_U errores relativos máximos de corriente y tensión [%]. Son mayores que la clase porque la aguja no está a fondo de escala.',h:['a','v']},
+ {t:'Error de la potencia medida',f:`e_P = e_U + e_I = 1,25 + 1,25 = ${R('2,5 %')} → P = 480 W ± ${R('12 W')}`,d:'Como P = U · I, en el peor caso los errores relativos se suman. e_P error relativo máximo de la potencia [%].',h:['p']}]},
+{tab:'CC y CA',tit:'Alimentación de circuitos de medición en CC y CA',
+ teo:[`En <b>corriente continua</b> (CC) la corriente circula siempre en el mismo sentido. Se obtiene de pilas, baterías, o de la red por medio de una fuente con rectificador. Importa la <b>polaridad</b>, ya que un instrumento de bobina móvil conectado al revés desvía la aguja hacia el lado contrario.`,
+ `En <b>corriente alterna</b> (CA) el sentido se invierte todo el tiempo, 50 veces por segundo completa un ciclo en la red argentina. Se toma de la red de 220 V y se adapta con un transformador, que además separa eléctricamente el circuito de la red.`,
+ `El valor que se nombra en CA es el <b>eficaz</b>, es decir, el de una continua que calentaría igual a la misma resistencia. El <b>valor de pico</b> es el máximo de la onda. El <b>valor medio</b> es el promedio, que en una onda rectificada es lo que aprovecha un instrumento de bobina móvil.`,
+ `El instrumento de <b>bobina móvil</b> responde al valor medio, por lo que sirve para CC, y en CA pura no se mueve de cero. El de <b>hierro móvil</b> responde al valor eficaz y sirve para los dos tipos de corriente.`],
+ en:'Un transformador ideal de 220 V a 24 V, 50 Hz, alimenta una carga de 48 Ω. Primero se conecta directo en CA y después por medio de un puente rectificador de diodos ideales, sin filtro. Se buscan las corrientes y lo que indica cada tipo de voltímetro sobre la carga rectificada.',
+ sc:[{nom:'Carga en CA',vb:'0 30 400 366',lo:6,hi:30,st:1,x0:24,xl:x=>`Tensión del secundario U_2 = ${n(x)} V`,out:x=>[['Pico',n(x*Math.SQRT2,1)+' V'],['Corriente I_2',n(x/48)+' A'],['Potencia',n(x*x/48,1)+' W']],
+  svg:x=>W('M110 110V70H40V230H110V190 M150 110V70H340V230H150V190 M250 70V230 M127 106V194 M133 106V194')+bob(110,110,190)+bob(150,110,190,1)+ca(40,150)+ins('v',250,150,'V')+res('r',340,150)+nodo([250,70],[250,230])+onda(x),
+  lab:[['u1',8,254,'U_1 = 220 V'],['u2',160,254,x=>`U_2 = ${n(x)} V`],['n',130,276,'n = ?',x=>`n = ${n(220/x)}`,1,'middle'],['i1',75,58,'I_1 = ?',x=>`I_1 = ${n(x/48*x/220*1000,1)} mA`,5,'middle'],['i2',245,58,'I_2 = ?',x=>`I_2 = ${n(x/48)} A`,4,'middle'],['r',357,145,'R =|48 Ω'],['up',200,296,'U_p = ?',x=>`U_p = ${n(x*Math.SQRT2,1)} V`,2]],
+  flow:()=>[{d:'M110 110V70H40V230H110V190',n:8,r:3,m:'ac',v:10},{d:'M150 110V70H340V230H150V190',n:15,r:4,m:'ac',v:16}]},
+ {nom:'Con puente rectificador',vb:'0 30 400 350',lo:6,hi:30,st:1,x0:24,xl:x=>`Tensión del secundario U_2 = ${n(x)} V`,out:x=>[['Bobina móvil',n(x*2*Math.SQRT2/Math.PI,1)+' V'],['Hierro móvil',n(x,1)+' V'],['Corriente media',n(x*2*Math.SQRT2/Math.PI/48)+' A']],
+  svg:x=>W('M110 110V70H40V230H110V190 M150 110V70H198V108 M150 190V230H198V192 M232 108V70H350V230H232V192 M295 70V230 M127 106V194 M133 106V194')+bob(110,110,190)+bob(150,110,190,1)+ca(40,150)+`<g data-k="pu"><rect class="c" x="184" y="108" width="62" height="84" rx="4"/>${W('M196 150h38 M222 138v24')}<path d="M206 138l16 12l-16 12z" fill="#1d2733"/></g>`+T(242,102,'+')+T(242,210,'−')+ins('v',295,150,'V')+res('r',350,150)+nodo([295,70],[295,230])+onda(x,1),
+  lab:[['u2',100,254,x=>`U_2 = ${n(x)} V`,0,0,'middle'],['im',295,58,'I_m = ?',x=>`I_m = ${n(x*2*Math.SQRT2/Math.PI/48)} A`,7,'middle'],['um',290,254,'U_m = ?',x=>`U_m = ${n(x*2*Math.SQRT2/Math.PI,1)} V`,6,'middle'],['r',367,145,'48|Ω']],
+  flow:()=>[{d:'M110 110V70H40V230H110V190',n:8,r:3,m:'ac',v:10},{d:'M150 110V70H198V108',n:4,r:3.5,m:'ac',v:10},{d:'M198 192V230H150V190',n:4,r:3.5,m:'ac',v:10},{d:'M232 108V70H350V230H232V192',n:12,r:4,m:'rec',v:16,rev:0}]}],
+ st:[
+ {s:0,t:'Relación de transformación',f:`n = ${fr('U_1','U_2')} = ${fr('220 V','24 V')} = ${R('9,17')}`,d:'n relación de transformación [sin unidad], U_1 tensión del primario [V], U_2 tensión del secundario [V], ambas eficaces.',h:['n','u1','u2']},
+ {s:0,t:'Valor de pico del secundario',f:`U_p = √2 · U_2 = 1,414 · 24 V = ${R('33,9 V')}`,d:'U_p valor de pico [V]. Es la tensión máxima que deben soportar los componentes.',h:['up','u2']},
+ {s:0,t:'Período de la onda',f:`T = ${fr('1','f')} = ${fr('1','50 Hz')} = ${R('0,02 s')} = 20 ms`,d:'T tiempo que dura un ciclo completo [s], f frecuencia [Hz].',h:['u1']},
+ {s:0,t:'Corriente en la carga con CA',f:`I_2 = ${fr('U_2','R')} = ${fr('24 V','48 Ω')} = ${R('0,5 A')}`,d:'I_2 corriente eficaz del secundario [A], R resistencia de la carga [Ω].',h:['i2','r']},
+ {s:0,t:'Corriente que se toma de la red',f:`I_1 = ${fr('I_2','n')} = ${fr('0,5 A','9,17')} = 0,0545 A = ${R('54,5 mA')}`,d:'El transformador ideal baja la tensión y sube la corriente en la misma proporción. I_1 corriente eficaz del primario [A].',h:['i1','n']},
+ {s:1,t:'Valor medio de la onda rectificada',f:`U_m = ${fr('2 · U_p','π')} = ${fr('2 · 33,9 V','3,14')} = ${R('21,6 V')}`,d:'El puente da vuelta los semiciclos negativos, por lo que la corriente en la carga va siempre en el mismo sentido. U_m tensión media en la carga [V].',h:['um','pu']},
+ {s:1,t:'Corriente media en la carga',f:`I_m = ${fr('U_m','R')} = ${fr('21,6 V','48 Ω')} = ${R('0,45 A')}`,d:'I_m corriente media [A]. Es la que marca un amperímetro de bobina móvil.',h:['im','r']},
+ {s:1,t:'Lectura de cada voltímetro',f:`Bobina móvil ${R('21,6 V')} &nbsp; Hierro móvil ${R('24 V')}<br>k_f = ${fr('U_2','U_m')} = ${fr('24 V','21,6 V')} = ${R('1,11')}`,d:'Uno indica el valor medio y el otro el eficaz, que no cambia al rectificar con diodos ideales. k_f factor de forma [sin unidad].',h:['v','um']}]},
+{tab:'Regulación',tit:'Regulación de tensión y corriente (autotrafo, reóstato y potenciómetro)',
+ teo:[`Al medir suele hacer falta variar de a poco la tensión o la corriente que recibe la carga. Para eso se usan tres elementos, que se eligen según el tipo de corriente y el rango necesario.`,
+ `El <b>reóstato</b> es una resistencia variable conectada <b>en serie</b> con la carga. Al aumentar su resistencia baja la corriente. Es simple, pero nunca llega a cero y disipa calor.`,
+ `El <b>potenciómetro</b> es la misma resistencia variable conectada como <b>divisor de tensión</b>, con los dos extremos a la fuente y la carga entre el cursor y un extremo. Permite ir desde cero hasta la tensión total, pero consume corriente aunque no haya carga, y la tensión baja al conectar la carga.`,
+ `El <b>autotransformador</b> variable tiene un solo bobinado con un cursor que toma más o menos espiras. Regula casi sin pérdidas, pero <b>solo funciona en CA</b> y no separa la carga de la red, por lo que hay riesgo de descarga aun con tensión de salida baja.`],
+ en:'Una carga de 50 Ω se regula de tres maneras. Primero con un reóstato de 0 a 150 Ω en serie y 100 V de CC. Después con el mismo elemento como potenciómetro, con el cursor en R<sub>2</sub> = 100 Ω. Por último con un autotransformador ideal de 220 V y 440 espiras, ajustado para entregar 110 V.',
+ sc:[{nom:'Reóstato',vb:'0 8 400 275',lo:0,hi:150,st:5,x0:150,xl:x=>`Reóstato R_r = ${n(x)} Ω`,out:x=>[['Corriente',n(100/(x+50))+' A'],['Tensión en la carga',n(5000/(x+50),1)+' V'],['Calor en el reóstato',n(x*(100/(x+50))**2,1)+' W']],
+  svg:x=>W(`M40 60H330V245H40Z`)+`<g data-k="rr"><rect class="c" x="110" y="49" width="130" height="22"/><rect x="${240-130*x/150}" y="51" width="${130*x/150}" height="18" fill="#f3c9a8"/></g>`+fle(240-130*x/150,96,240-130*x/150,73)+bat(40,155)+res('rc',330,155),
+  lab:[['u',64,195,'U = 100 V'],['rr',175,36,x=>`R_r = ${n(x)} Ω`,0,0,'middle'],['rc',312,150,'R_c = 50 Ω',0,0,'end'],['i',64,125,'I = ?',x=>`I = ${n(100/(x+50))} A`,1],['uc',312,176,'U_c = ?',x=>`U_c = ${n(5000/(x+50),1)} V`,1,'end']],
+  flow:x=>[{d:'M40 155V60H330V245H40V155',n:16,v:18+50*(50/(x+50)),r:4}]},
+ {nom:'Potenciómetro',vb:'0 20 400 260',lo:0,hi:150,st:5,x0:100,xl:x=>`Cursor en R_2 = ${n(x)} Ω`,out:x=>[['Tensión con carga',n(potU(x),1)+' V'],['Tensión sin carga',n(x/1.5,1)+' V'],['Corriente total',n(potI(x))+' A']],
+  svg:x=>W(`M40 155V45H180V255H40V155 M194 ${cy(x)}H235V95H310V255H180`)+`<g data-k="po"><rect class="c" x="169" y="75" width="22" height="160"/><rect x="171" y="${cy(x)}" width="18" height="${235-cy(x)}" fill="#bcd5f5"/></g>`+fle(225,cy(x),193,cy(x))+bat(40,155)+res('rc',310,175)+nodo([180,255]),
+  lab:[['u',64,190,'U = 100 V'],['r1',160,100,x=>`R_1 = ${n(150-x)} Ω`,0,0,'end'],['r2',160,228,x=>`R_2 = ${n(x)} Ω`,0,0,'end'],['i',110,38,'I = ?',x=>`I = ${n(potI(x))} A`,4,'middle'],['rc',328,170,'R_c =|50 Ω'],['uc',328,225,'U_c = ?',x=>`U_c =|${n(potU(x),1)} V`,5]],
+  flow:x=>[{d:'M40 155V45H180V255H40V155',n:16,v:45,r:4},...(x?[{d:`M180 ${cy(x)}H235V95H310V255H180`,n:9,v:35,r:3.5,c:'v'}]:[])]},
+ {nom:'Autotrafo',vb:'0 20 400 260',lo:0,hi:440,st:10,x0:220,xl:x=>`Cursor en N_2 = ${n(x)} espiras`,out:x=>[['Tensión de salida',n(x/2,1)+' V'],['Corriente I_2',n(x/100)+' A'],['Corriente I_1',n(x*x/44000)+' A']],
+  svg:x=>W(`M180 60V45H40V262H180V245 M194 ${cyA(x)}H235V95H310V262H180`)+`<g data-k="po"><path d="M168 60V245" stroke="#7b8794" stroke-width="4"/>${bob(180,60,245,0,11)}</g>`+fle(228,cyA(x),197,cyA(x))+ca(40,155)+res('rc',310,175)+nodo([180,262]),
+  lab:[['u1',64,190,'U_1 = 220 V'],['n1',158,85,'N_1 = 440',0,0,'end'],['n2',158,235,'N_2 = ?',x=>`N_2 = ${n(x)}`,7,'end'],['i1',110,38,'I_1 = ?',x=>`I_1 = ${n(x*x/44000)} A`,8,'middle'],['i2',275,85,'I_2 = ?',x=>`I_2 = ${n(x/100)} A`,8,'middle'],['rc',328,170,'R_c =|50 Ω'],['uc',328,225,x=>`U_2 =|${n(x/2,1)} V`]],
+  flow:x=>[{d:'M180 60V45H40V262H180V245',n:12,v:12,r:3.5,m:'ac'},...(x?[{d:`M194 ${cyA(x)}H235V95H310V262H180`,n:10,v:16,r:4,m:'ac',c:'v'}]:[])]}],
+ st:[
+ {s:0,x:150,t:'Reóstato con toda su resistencia',f:`I = ${fr('U','R_r + R_c')} = ${fr('100 V','150 Ω + 50 Ω')} = ${R('0,5 A')}<br>U_c = I · R_c = 0,5 A · 50 Ω = ${R('25 V')}`,d:'Es el mínimo que se puede lograr. U tensión de la fuente [V], R_r resistencia del reóstato [Ω], R_c resistencia de la carga [Ω], U_c tensión en la carga [V].',h:['rr','i','uc']},
+ {s:0,x:0,t:'Reóstato en cero',f:`I = ${fr('100 V','0 + 50 Ω')} = ${R('2 A')} &nbsp; U_c = 2 A · 50 Ω = ${R('100 V')}`,d:'Es el máximo. El reóstato regula entre 25 V y 100 V, y no puede bajar de ahí.',h:['rr','i','uc']},
+ {s:1,t:'Potenciómetro, paralelo entre R_2 y la carga',f:`R_p = ${fr('R_2 · R_c','R_2 + R_c')} = ${fr('100 · 50','100 + 50')} = ${R('33,3 Ω')}`,d:'La carga queda en paralelo con la parte inferior. R_p resistencia equivalente [Ω], R_2 parte del potenciómetro entre el cursor y el extremo común [Ω].',h:['r2','rc']},
+ {s:1,t:'Corriente que entrega la fuente',f:`I = ${fr('U','R_1 + R_p')} = ${fr('100 V','50 Ω + 33,3 Ω')} = ${R('1,2 A')}`,d:'R_1 parte superior del potenciómetro [Ω], que vale 150 − 100 = 50 Ω.',h:['i','r1']},
+ {s:1,t:'Tensión en la carga',f:`U_c = I · R_p = 1,2 A · 33,3 Ω = ${R('40 V')}`,d:'U_c tensión en la carga [V]. Moviendo el cursor se puede ir desde 0 hasta 100 V.',h:['uc','rc']},
+ {s:1,t:'Tensión si se desconecta la carga',f:`U_0 = U · ${fr('R_2','R_1 + R_2')} = 100 V · ${fr('100','150')} = ${R('66,7 V')}`,d:'U_0 tensión en vacío [V]. Al conectar la carga cae de 66,7 V a 40 V, por lo que siempre se ajusta con la carga puesta.',h:['r1','r2']},
+ {s:2,t:'Autotrafo, espiras necesarias',f:`N_2 = N_1 · ${fr('U_2','U_1')} = 440 · ${fr('110 V','220 V')} = ${R('220 espiras')}`,d:'N_1 espiras totales, N_2 espiras hasta el cursor [sin unidad], U_1 tensión de entrada [V], U_2 tensión de salida [V].',h:['n1','n2','po']},
+ {s:2,t:'Corrientes de salida y de entrada',f:`I_2 = ${fr('U_2','R_c')} = ${fr('110 V','50 Ω')} = ${R('2,2 A')}<br>I_1 = ${fr('U_2 · I_2','U_1')} = ${fr('110 · 2,2','220')} = ${R('1,1 A')}`,d:'En el autotrafo ideal la potencia que entra es igual a la que sale. I_2 corriente de la carga [A], I_1 corriente que se toma de la red [A].',h:['i1','i2']},
+ {s:2,t:'Corriente en la parte común del bobinado',f:`I_com = I_2 − I_1 = 2,2 A − 1,1 A = ${R('1,1 A')}`,d:'I_com corriente entre el cursor y el extremo común [A]. Es menor que la de la carga, por lo que el autotrafo es más chico que un transformador común de igual potencia.',h:['po','n2']}]},
+{tab:'Medir R',tit:'Medición de resistencias (método técnico y método de cero)',
+ teo:[`El <b>método técnico</b> usa un voltímetro y un amperímetro, y la resistencia sale de la ley de Ohm. Es rápido, pero los propios instrumentos introducen un error que depende de cómo se conecten.`,
+ `En la <b>conexión corta</b> el voltímetro va directo sobre la resistencia, y el amperímetro mide de más porque suma la corriente del voltímetro. Conviene para resistencias chicas. En la <b>conexión larga</b> el voltímetro abarca también al amperímetro y mide de más por la caída en este. Conviene para resistencias grandes.`,
+ `El <b>método de cero</b> compara la resistencia desconocida con otras conocidas. El más usado es el <b>puente de Wheatstone</b>, que tiene cuatro resistencias en rombo y un galvanómetro en el medio. Se ajusta una de ellas hasta que la aguja marca cero, y ahí se dice que el puente está en equilibrio.`,
+ `En equilibrio no pasa corriente por el galvanómetro, por lo que el resultado no depende de la clase de ese instrumento ni de la tensión de la fuente, sino de la exactitud de las resistencias conocidas. Por eso es más exacto que el método técnico.`],
+ en:'Se mide una resistencia con el método técnico en conexión corta. El voltímetro (R<sub>V</sub> = 2 kΩ) marca 12 V y el amperímetro (R<sub>A</sub> = 2 Ω) marca 0,126 A. Después se comprueba con un puente de Wheatstone que se equilibra con R<sub>1</sub> = 200 Ω, R<sub>2</sub> = 500 Ω y R<sub>3</sub> = 250 Ω. Se buscan el valor real, el error de cada conexión y el resultado del puente.',
+ sc:[{nom:'Conexión corta',vb:'0 8 400 250',...tec,
+  svg:()=>W('M40 60H310V240H40Z M210 60V240')+bat(40,150)+ins('a',120,60,'A')+ins('v',210,150,'V')+res('rx',310,150)+nodo([210,60],[210,240]),
+  lab:[['a',120,28,x=>`I = ${n(12/x+.006,3)} A`,0,0,'middle'],['ra',120,102,'R_A = 2 Ω',0,0,'middle'],['v',182,146,'U = 12 V',0,0,'end'],['rv',182,168,'R_V = 2 kΩ',0,0,'end'],['iv',219,112,'I_V = ?','I_V = 6 mA',2],['ir',275,48,'I_R = ?',x=>`I_R = ${n(12/x,3)} A`,3,'middle'],['rx',327,145,'R_X = ?',x=>`R_X =|${n(x)} Ω`,4]],
+  flow:()=>[{d:'M40 150V60H310V240H40V150',n:18,v:55,r:4},{d:'M210 60V240',n:3,v:20,r:3,c:'v'}]},
+ {nom:'Conexión larga',vb:'0 8 400 250',...tec,
+  svg:()=>W('M40 60H310V240H40Z M130 60V240')+bat(40,150)+ins('v',130,150,'V')+ins('a',220,60,'A')+res('rx',310,150)+nodo([130,60],[130,240]),
+  lab:[['ra',220,28,'R_A = 2 Ω',0,0,'middle'],['rv',158,155,'R_V = 2 kΩ'],['rx',327,145,x=>`R_X =|${n(x)} Ω`]],
+  flow:()=>[{d:'M40 150V60H310V240H40V150',n:18,v:55,r:4},{d:'M130 60V240',n:3,v:20,r:3,c:'v'}]},
+ {nom:'Puente',vb:'0 8 400 305',lo:100,hi:400,st:5,x0:250,xl:x=>`Resistencia ajustable R_3 = ${n(x)} Ω`,out:x=>[['Tensión en G',n(ucd(x)*1000,0)+' mV'],['Puente',x===250?'en equilibrio':'desequilibrado'],['Aguja',x===250?'en cero':x>250?'a la derecha':'a la izquierda']],
+  svg:x=>W('M60 130L200 30L340 130L200 230Z M200 30V230 M60 130H10V285H390V130H340')+res('rx',130,80,1,-rot)+res('r3',270,80,1,rot)+fle(262,112,280,46)+res('r1',130,180,1,rot)+res('r2',270,180,1,-rot)+bath(200,285)+`<g data-k="g" data-top><circle class="c" cx="200" cy="130" r="27"/>${W('M182 117A22 22 0 0 1 218 117')}<path d="M200 144V112" stroke="#c2500a" stroke-width="3" transform="rotate(${Math.max(-50,Math.min(50,ucd(x)*45))} 200 144)"/><circle cx="200" cy="144" r="3"/></g>`+nodo([60,130],[340,130],[200,30],[200,230])+T(236,136,'G','middle','font-weight:700'),
+  lab:[['rx',102,66,'R_X = ?','R_X = 100 Ω',9,'end'],['r3',298,66,x=>`R_3 = ${n(x)} Ω`],['r1',108,212,'R_1 = 200 Ω',0,0,'end'],['r2',292,212,'R_2 = 500 Ω']],
+  flow:()=>[{d:'M193 285H10V130H60L200 30L340 130H390V285H207',n:24,v:45,r:3.5},{d:'M60 130L200 230L340 130',n:7,v:30,r:3,c:'v'}]}],
+ st:[
+ {s:0,t:'Valor medido sin corregir',f:`R_m = ${fr('U','I')} = ${fr('12 V','0,126 A')} = ${R('95,2 Ω')}`,d:'R_m resistencia medida [Ω], U lectura del voltímetro [V], I lectura del amperímetro [A], que incluye la corriente del voltímetro.',h:['a','v']},
+ {s:0,t:'Corriente que toma el voltímetro',f:`I_V = ${fr('U','R_V')} = ${fr('12 V','2000 Ω')} = ${R('0,006 A')}`,d:'I_V corriente del voltímetro [A], R_V resistencia interna del voltímetro [Ω].',h:['iv','rv','v']},
+ {s:0,t:'Corriente real en la resistencia',f:`I_R = I − I_V = 0,126 A − 0,006 A = ${R('0,12 A')}`,d:'I_R corriente que pasa solo por la resistencia [A].',h:['ir','iv','a']},
+ {s:0,t:'Valor real de la resistencia',f:`R_X = ${fr('U','I_R')} = ${fr('12 V','0,12 A')} = ${R('100 Ω')}`,d:'R_X resistencia desconocida, ya corregida [Ω].',h:['rx','ir']},
+ {s:0,t:'Error de la conexión corta',f:`e_c = ${fr('R_m − R_X','R_X')} · 100 = ${fr('95,2 − 100','100')} · 100 = ${R('−4,8 %')}`,d:'e_c error relativo [%]. Negativo porque esta conexión siempre da un valor menor que el real.',h:['rx','v']},
+ {s:1,t:'Error con la conexión larga',f:`R_m = R_X + R_A = 100 + 2 = 102 Ω<br>e_l = ${fr('102 − 100','100')} · 100 = ${R('+2 %')}`,d:'El voltímetro mide también la caída en el amperímetro. R_A resistencia interna del amperímetro [Ω], e_l error relativo [%].',h:['ra','a','rx']},
+ {s:1,t:'Qué conexión conviene',f:`R_lim = √(R_A · R_V) = √(2 · 2000) = ${R('63,2 Ω')}`,d:'R_lim resistencia para la que ambas conexiones dan casi el mismo error [Ω]. Como 100 Ω es mayor, conviene la conexión larga.',h:['ra','rv']},
+ {s:2,t:'Condición de equilibrio del puente',f:`I_G = 0 → ${fr('R_X','R_3')} = ${fr('R_1','R_2')}`,d:'I_G corriente del galvanómetro [A]. R_1 y R_2 resistencias fijas conocidas [Ω], R_3 resistencia ajustable [Ω].',h:['g','r3']},
+ {s:2,t:'Resistencia medida con el puente',f:`R_X = R_3 · ${fr('R_1','R_2')} = 250 Ω · ${fr('200','500')} = ${R('100 Ω')}`,d:'Coincide con el valor corregido del método técnico, sin necesidad de corregir nada.',h:['rx','r1','r2','r3']}]}];
+let tm=0,modo='teo',paso=0,es=0,X=0,timer=null,raf=0,L=[],t0=null;const NS='http://www.w3.org/2000/svg';
+const val=(f,x)=>typeof f==='function'?f(x):f;
+function fig(svg,e,s,x,p,h){svg.setAttribute('viewBox',s.vb);
+ const l=s.lab.map(a=>{const ok=a[5]&&p>=a[5],t=val(ok?a[4]:a[3],x);return `<text x="${a[1]}" y="${a[2]}" text-anchor="${a[6]||'start'}" class="${h.includes(a[0])?'on ':''}${a[5]?(ok?'ok':'q'):''}">${t.split('|').map((z,k)=>k?`<tspan x="${a[1]}" dy="19">${z}</tspan>`:sv(z)).join('')}</text>`}).join('');
+ svg.innerHTML=s.svg(x)+'<g class="dots"></g>'+l;const g=svg.querySelector('.dots');svg.querySelectorAll('[data-k]').forEach(q=>q.classList.toggle('on',h.includes(q.dataset.k)));svg.querySelectorAll('[data-top]').forEach(q=>g.after(q));
+ const D=[];s.flow(x).forEach(f=>{const q=document.createElementNS(NS,'path');q.setAttribute('d',f.d);const len=q.getTotalLength();for(let i=0;i<f.n;i++){const c=document.createElementNS(NS,'circle');c.setAttribute('r',f.r);c.setAttribute('class','dot '+(f.c||''));g.append(c);D.push({c,f,q,len,i})}});D.mk=svg.querySelector('.mk');return D}
+function pos(D,t){const th=t*2.2,fase=th%(2*Math.PI);D.forEach(o=>{const f=o.f,b=(o.i+.5)/f.n*o.len,a=f.m==='ac'?-f.v*Math.cos(th):f.m==='rec'?f.v*(2*Math.floor(th/Math.PI)+1-Math.cos(th%Math.PI)):t*f.v,z=o.q.getPointAtLength(((b+a)%o.len+o.len)%o.len);o.c.setAttribute('cx',z.x);o.c.setAttribute('cy',z.y)});
+ if(D.mk){const d=D.mk.dataset,u=(th%(4*Math.PI)),s=Math.sin(u);D.mk.setAttribute('cx',50+u/(4*Math.PI)*304);D.mk.setAttribute('cy',d.y-d.a*(+d.r?Math.abs(s):s))}}
+const li=(s,i,c='')=>`<li class="${c}"><div class="t">${i+1}. ${H(s.t)}</div><div class="f">${H(s.f)}</div><div class="d">${H(s.d)}</div></li>`;
+const pan=(s,x)=>`<div class="out">${s.out(x).map(([a,b])=>`<div>${H(a)}<b>${b}</b></div>`).join('')}</div>`;
+const cab='Mediciones eléctricas, temas de diciembre';
+if(SOLO){const e=TM[+SOLO[1]];m.className='pr print';m.innerHTML=`<h1>${cab}</h1><h2>${+SOLO[1]+1}. ${e.tit}</h2><div class="card teo">${e.teo.map(p=>`<p>${p}</p>`).join('')}</div><h3>Ejercicio</h3><p class="enun">${e.en}</p>${e.sc.map(s=>`<div class="card izq">${s.nom?`<b>${s.nom}</b>`:''}<svg></svg></div>`).join('')}<div class="card"><ol>${e.st.map((s,i)=>li(s,i)).join('')}</ol></div>`;
+ m.querySelectorAll('svg').forEach((v,i)=>pos(fig(v,e,e.sc[i],e.sc[i].x0,99,[]),.45))}
+else{
+ m.innerHTML=`<h1>${cab}</h1><nav class="tabs">${TM.map((e,i)=>`<button data-i="${i}"><i>${i+1}</i> ${e.tab}</button>`).join('')}</nav><h2></h2><div class="modo"><button data-m="teo">Teoría</button><button data-m="ej">Ejercicio</button></div><div class="grid"><div class="card izq"><div class="esc"></div><svg role="img"></svg><div class="pan"><label><span></span><input type="range"></label><div class="o"></div></div></div><div class="card der"></div></div>`;
+ const q=s=>m.querySelector(s),parar=()=>{clearInterval(timer);timer=null},rng=q('input');
+ const dib=()=>{const e=TM[tm],s=e.sc[es];L=fig(q('svg'),e,s,X,modo==='ej'?paso:0,modo==='ej'?e.st[paso-1].h:[]);q('.pan span').innerHTML=H(s.xl(X));q('.o').innerHTML=pan(s,X);if(quieto)pos(L,.45);else if(t0!==null)pos(L,(performance.now()-t0)/1000)};
+ const escena=(k,x)=>{const e=TM[tm],s=e.sc[k];es=k;X=x??s.x0;rng.min=s.lo;rng.max=s.hi;rng.step=s.st;rng.value=X;q('.esc').innerHTML=e.sc.length>1?e.sc.map((z,i)=>`<button data-e="${i}" aria-pressed="${i===k}">${z.nom}</button>`).join(''):'';q('svg').setAttribute('aria-label',e.tit+(s.nom?', '+s.nom:''));dib()};
+ const botones=()=>{const N=TM[tm].st.length;q('.cnt').textContent=`Paso ${paso} de ${N}`;q('.prev').disabled=paso===1;q('.next').disabled=paso===N;q('.play').textContent=timer?'Pausar':paso===N?'Repetir':'Reproducir'};
+ const ir=p=>{const e=TM[tm],N=e.st.length;paso=Math.max(1,Math.min(N,p));if(paso===N)parar();q('ol').innerHTML=e.st.slice(0,paso).map((s,i)=>li(s,i,i===paso-1?'act':'')).join('');const s=e.st[paso-1];escena(s.s||0,s.x);botones();if(paso>1&&!CEL.matches)q('li.act').scrollIntoView({block:'nearest',behavior:quieto?'auto':'smooth'})};
+ const abrir=(i,mo)=>{parar();tm=i;modo=mo;m.className=mo==='ej'?'enej':'';const e=TM[i];q('h2').textContent=e.tit;m.querySelectorAll('[data-i]').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));m.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mo));const d=q('.der');
+  if(mo==='teo'){d.className='card der teo';d.innerHTML=e.teo.map(p=>`<p>${p}</p>`).join('');escena(0)}
+  else{d.className='card der ej';d.innerHTML=`<details class="enun" open><summary>Enunciado</summary>${e.en}</details><div class="ctl"><button class="prev">Anterior</button><button class="play"></button><button class="next">Siguiente</button><span class="cnt"></span></div><ol></ol>`;if(CEL.matches)q('.izq').before(q('details'));
+   q('.prev').onclick=()=>{parar();ir(paso-1)};q('.next').onclick=()=>{parar();if(CEL.matches)q('details').open=false;ir(paso+1)};q('.play').onclick=()=>{if(timer){parar();return botones()}if(CEL.matches)q('details').open=false;const de=paso===e.st.length?1:paso;timer=setInterval(()=>ir(paso+1),6500);ir(de)};ir(1)}};
+ const limpiar=()=>m.querySelectorAll('.grid>details').forEach(d=>d.remove());
+ m.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;if(d.i){limpiar();abrir(+d.i,modo)}else if(d.m){limpiar();abrir(tm,d.m)}else if(d.e){parar();escena(+d.e);if(modo==='ej')botones()}});
+ rng.oninput=()=>{if(timer){parar();botones()}X=+rng.value;dib()};
+ CEL.addEventListener('change',()=>{const p=paso;limpiar();abrir(tm,modo);if(modo==='ej')ir(p)});
+ addEventListener('keydown',ev=>{if(modo!=='ej'||ev.target===rng)return;if(ev.key==='ArrowRight'){parar();ir(paso+1)}if(ev.key==='ArrowLeft'){parar();ir(paso-1)}});
+ abrir(0,'teo');if(!quieto){t0=performance.now();(function f(){pos(L,(performance.now()-t0)/1000);raf=requestAnimationFrame(f)})()}}
+</script></body></html>

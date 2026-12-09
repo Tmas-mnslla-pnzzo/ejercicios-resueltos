@@ -1,5 +1,5 @@
-# Ejercicios resueltos
+# Estudio Benjamín 5to año
 
-Ejercicios animados paso a paso, para computadora y celular.
+Teoría y ejercicios animados paso a paso, para computadora y celular.
 
 https://tmas-mnslla-pnzzo.github.io/ejercicios-resueltos/
